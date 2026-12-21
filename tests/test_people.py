@@ -19,6 +19,7 @@ from medialab_contracts import (
     PersonDetail,
     PersonHit,
     TitleDetail,
+    WatchlistKind,
     image_url,
 )
 
@@ -96,3 +97,14 @@ def test_unknown_sort_is_rejected() -> None:
         PersonCreditsPage(
             person_id=1, name="x", total=0, page=1, page_size=10, sort="best", kind="all"
         )
+
+
+def test_person_credit_carries_watchlist_state() -> None:
+    credit = PersonCredit(
+        media_type=MediaType.MOVIE,
+        tmdb_id=13,
+        title="Forrest Gump",
+        on_watchlist=True,
+        watchlist_kind=WatchlistKind.SAVED,
+    )
+    assert PersonCredit.model_validate_json(credit.model_dump_json()) == credit

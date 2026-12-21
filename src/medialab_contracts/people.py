@@ -107,6 +107,8 @@ class PersonCredit(BaseModel):
     vote_average: float = 0.0
     popularity: float = 0.0
     roles: str = ""
+    on_watchlist: bool = False
+    watchlist_kind: WatchlistKind | None = None
     in_library: bool = False
 
 

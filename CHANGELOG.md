@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `people` models for title and person pages (MickMarch/medialab#191):
   `TitleDetail` with `CastMember` and `CrewMember`, `PersonDetail`,
-  `PersonCredit`, `PersonCreditsPage` (both on a shared `PersonSummary`), `PersonHit`, `PeopleSearchResponse`,
+  `PersonCredit` (with watchlist and library flags), `PersonCreditsPage` (both on a shared `PersonSummary`), `PersonHit`, `PeopleSearchResponse`,
   `CreditSort`, `CreditKind`, `PEOPLE_PAGE_SIZES` (10, 20, 50),
   `DEFAULT_CREDITS_PAGE_SIZE`, `ImageSize` and `image_url`.
 
