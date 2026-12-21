@@ -12,7 +12,7 @@ from medialab_contracts.watchlist import WatchlistKind
 
 PEOPLE_PAGE_SIZES: tuple[int, ...] = (10, 20, 50)
 """Credits per page a person page offers."""
-DEFAULT_CREDITS_PAGE_SIZE: int = 10
+DEFAULT_CREDITS_PAGE_SIZE: int = PEOPLE_PAGE_SIZES[0]
 
 
 class ImageSize(str, Enum):
@@ -31,11 +31,16 @@ def image_url(path: str | None, size: ImageSize) -> str | None:
 
 
 class CreditSort(str, Enum):
+    """``popular``: TMDB popularity, highest first. ``newest``: year, latest first,
+    undated (unreleased) titles at the top."""
+
     POPULAR = "popular"
     NEWEST = "newest"
 
 
 class CreditKind(str, Enum):
+    """Which of a person's credits to list: every title, movies only or shows only."""
+
     ALL = "all"
     MOVIE = "movie"
     SHOW = "show"
@@ -105,7 +110,9 @@ class PersonCredit(BaseModel):
     in_library: bool = False
 
 
-class PersonDetail(BaseModel):
+class PersonSummary(BaseModel):
+    """Who a person is; shared by the full detail and a page of credits."""
+
     person_id: int
     name: str
     profile_path: str | None = None
@@ -113,22 +120,17 @@ class PersonDetail(BaseModel):
     birthday: str | None = None
     deathday: str | None = None
     place_of_birth: str | None = None
-    known_for: str = ""
+    known_for_department: str = ""
+
+
+class PersonDetail(PersonSummary):
     credits: list[PersonCredit] = []
     """Every credit, unpaged and unsorted."""
 
 
-class PersonCreditsPage(BaseModel):
+class PersonCreditsPage(PersonSummary):
     """A person and one page of their filtered, sorted credits."""
 
-    person_id: int
-    name: str
-    profile_path: str | None = None
-    biography: str = ""
-    birthday: str | None = None
-    deathday: str | None = None
-    place_of_birth: str | None = None
-    known_for: str = ""
     credits: list[PersonCredit] = []
     total: int
     page: int
