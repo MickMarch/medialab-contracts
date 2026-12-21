@@ -35,6 +35,22 @@ from medialab_contracts.numbering import (
     NumberingMode,
     ShowNumbering,
 )
+from medialab_contracts.people import (
+    DEFAULT_CREDITS_PAGE_SIZE,
+    PEOPLE_PAGE_SIZES,
+    CastMember,
+    CreditKind,
+    CreditSort,
+    CrewMember,
+    ImageSize,
+    PeopleSearchResponse,
+    PersonCredit,
+    PersonCreditsPage,
+    PersonDetail,
+    PersonHit,
+    TitleDetail,
+    image_url,
+)
 from medialab_contracts.progress import ETA_UNKNOWN_SECONDS, JobProgress
 from medialab_contracts.search import TorrentSearchScope
 from medialab_contracts.search_progress import SearchProgressState, TorrentSearchProgress
@@ -86,6 +102,20 @@ from medialab_contracts.watchlist import (
 )
 
 __all__ = [
+    "DEFAULT_CREDITS_PAGE_SIZE",
+    "PEOPLE_PAGE_SIZES",
+    "CastMember",
+    "CreditKind",
+    "CreditSort",
+    "CrewMember",
+    "ImageSize",
+    "PeopleSearchResponse",
+    "PersonCredit",
+    "PersonCreditsPage",
+    "PersonDetail",
+    "PersonHit",
+    "TitleDetail",
+    "image_url",
     "CREDENTIAL_DISCORD_TOKEN",
     "CREDENTIAL_JELLYFIN_API_KEY",
     "CREDENTIAL_NAMES",

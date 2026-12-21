@@ -52,6 +52,8 @@ src/medialab_contracts/
 ├── transfers.py  TransferInfo, TransferHashInfo
 ├── numbering.py  NumberingMode, EpisodeNumber, ShowNumbering (TMDB -> release-season and
 │                 absolute numbers), EpisodeGroupInfo, EpisodeGroupsResponse
+├── people.py     TitleDetail, CastMember, CrewMember, PersonDetail, PersonCredit, PersonCreditsPage,
+│                 PersonHit, PeopleSearchResponse, CreditSort, CreditKind, PEOPLE_PAGE_SIZES, ImageSize
 └── watchlist.py  WatchlistKind, FollowStart, WatchlistItem, WatchlistAddRequest, FollowOptions, FollowRequest,
                   SeasonFollowMode, SeasonFollowState, SeasonDecisionRequest
 ```
