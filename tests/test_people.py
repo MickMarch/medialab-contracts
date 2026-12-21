@@ -108,3 +108,9 @@ def test_person_credit_carries_watchlist_state() -> None:
         watchlist_kind=WatchlistKind.SAVED,
     )
     assert PersonCredit.model_validate_json(credit.model_dump_json()) == credit
+
+
+def test_person_credit_guest_defaults_false() -> None:
+    credit = PersonCredit(media_type=MediaType.SHOW, tmdb_id=456, title="The Simpsons")
+    assert credit.guest is False
+    assert PersonCredit.model_validate({**credit.model_dump(), "guest": True}).guest is True

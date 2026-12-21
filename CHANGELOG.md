@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `PersonCredit.guest`: a TV acting credit of a few episodes and nothing else
+  (MickMarch/medialab#195).
+
 ## [2.1.0] - 2026-12-21
 
 ### Added
