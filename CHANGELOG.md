@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - `PlayState` with its response, restore request and result, to carry play positions across a rename (MickMarch/medialab#216).
+- `TidyPreview`, `TidyTitle` and `TidyMove`: what renaming the library to Jellyfin's documented names would do (MickMarch/medialab#216).
 
 ## [2.4.0] - 2026-12-22
 

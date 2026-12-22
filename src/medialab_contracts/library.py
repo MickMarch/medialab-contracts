@@ -129,3 +129,36 @@ class PlayStatesRestoreResult(BaseModel):
     restored: int = 0
     missing: list[PlayState] = []
     """Could not be put back: the user or the episode is not there."""
+
+
+class TidyMove(BaseModel):
+    """A file or folder, relative to the media type's folder."""
+
+    old: str
+    new: str
+
+
+class TidyTitle(BaseModel):
+    """What renaming one title to Jellyfin's documented layout would do."""
+
+    item_ids: list[LibraryItemId]
+    """More than one when copies of a movie are joined as versions of it."""
+    media_type: MediaType
+    title: str
+    year: int | None = None
+    tmdb_id: int | None = None
+    old_folders: list[str] = []
+    new_folder: str = ""
+    moves: list[TidyMove] = []
+    notes: list[str] = []
+    """What stays as it is within the title, and why."""
+    left_alone: str | None = None
+    """Why nothing of it can be renamed."""
+    fingerprint: str = ""
+
+
+class TidyPreview(BaseModel):
+    titles: list[TidyTitle]
+    """Those that would change, and those left alone."""
+    tidy_count: int = 0
+    """Titles that already have the right names."""

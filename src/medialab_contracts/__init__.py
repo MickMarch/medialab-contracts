@@ -42,6 +42,9 @@ from medialab_contracts.library import (
     PlayStatesResponse,
     PlayStatesRestoreRequest,
     PlayStatesRestoreResult,
+    TidyMove,
+    TidyPreview,
+    TidyTitle,
 )
 from medialab_contracts.media import MediaType
 from medialab_contracts.notices import (
@@ -145,6 +148,9 @@ __all__ = [
     "PlayStatesResponse",
     "PlayStatesRestoreRequest",
     "PlayStatesRestoreResult",
+    "TidyMove",
+    "TidyPreview",
+    "TidyTitle",
     "NoticeDetail",
     "NoticeOutcome",
     "NoticeResult",
