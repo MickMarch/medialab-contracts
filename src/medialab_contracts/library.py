@@ -3,6 +3,7 @@ what deleting a title, a season or an episode would remove. medialab-jellyfin
 lists them; the orchestrator plans and deletes."""
 
 from datetime import datetime
+from enum import Enum
 from typing import Annotated, Self
 
 from pydantic import BaseModel, Field, StringConstraints, model_validator
@@ -51,6 +52,12 @@ class LibraryFile(BaseModel):
 class LibraryFilesResponse(BaseModel):
     title: LibraryTitle
     files: list[LibraryFile]
+
+
+class LibraryListingResponse(BaseModel):
+    """Every title with its files, for work on the whole library."""
+
+    titles: list[LibraryFilesResponse]
 
 
 class LibrarySelection(BaseModel):
@@ -162,3 +169,40 @@ class TidyPreview(BaseModel):
     """Those that would change, and those left alone."""
     tidy_count: int = 0
     """Titles that already have the right names."""
+
+
+class TidyRunRequest(BaseModel):
+    fingerprints: list[str] = Field(min_length=1)
+    """Of the previewed titles to rename; one that changed since is refused."""
+
+
+class TidyState(str, Enum):
+    WAITING = "waiting"
+    MOVING = "moving"
+    CHECKING = "checking"
+    """Renamed; Jellyfin has yet to list it under its new name."""
+    DONE = "done"
+    SKIPPED = "skipped"
+    UNDONE = "undone"
+
+
+class TidyProgress(BaseModel):
+    title: TidyTitle
+    state: TidyState
+    detail: str = ""
+
+
+class TidyRun(BaseModel):
+    id: int
+    started_at: datetime
+    running: bool
+    """False with titles left over means it stopped, and can be continued."""
+    undoing: bool = False
+    stopped: str = ""
+    """Why it stopped early."""
+    titles: list[TidyProgress]
+
+
+class TidyRunResponse(BaseModel):
+    run: TidyRun | None = None
+    """The last one."""
