@@ -27,6 +27,18 @@ from medialab_contracts.discover import (
     poster_url,
 )
 from medialab_contracts.errors import CommonErrorCode, ErrorResponse
+from medialab_contracts.library import (
+    LIBRARY_ITEM_ID_PATTERN,
+    LibraryDeleteRequest,
+    LibraryDeleteResult,
+    LibraryDeletionPlan,
+    LibraryFile,
+    LibraryFilesResponse,
+    LibraryItemId,
+    LibrarySelection,
+    LibraryTitle,
+    LibraryTitlesResponse,
+)
 from medialab_contracts.media import MediaType
 from medialab_contracts.notices import (
     NoticeDetail,
@@ -115,6 +127,16 @@ from medialab_contracts.watchlist import (
 )
 
 __all__ = [
+    "LIBRARY_ITEM_ID_PATTERN",
+    "LibraryDeleteRequest",
+    "LibraryDeleteResult",
+    "LibraryDeletionPlan",
+    "LibraryFile",
+    "LibraryFilesResponse",
+    "LibraryItemId",
+    "LibrarySelection",
+    "LibraryTitle",
+    "LibraryTitlesResponse",
     "NoticeDetail",
     "NoticeOutcome",
     "NoticeResult",

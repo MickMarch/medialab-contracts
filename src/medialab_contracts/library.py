@@ -1,0 +1,90 @@
+"""The library page: every title Jellyfin holds, the files behind one, and
+what deleting a title, a season or an episode would remove. medialab-jellyfin
+lists them; the orchestrator plans and deletes."""
+
+from datetime import datetime
+from typing import Annotated, Self
+
+from pydantic import BaseModel, Field, StringConstraints, model_validator
+
+from medialab_contracts.media import MediaType
+
+LIBRARY_ITEM_ID_PATTERN = r"^[0-9a-f]{32}$"
+"""Jellyfin item ids. Anything else is refused, since the id goes into a URL."""
+
+LibraryItemId = Annotated[str, StringConstraints(pattern=LIBRARY_ITEM_ID_PATTERN)]
+
+
+class LibraryTitle(BaseModel):
+    item_id: str
+    media_type: MediaType
+    title: str
+    year: int | None = None
+    tmdb_id: int | None = None
+    """None when Jellyfin has not matched the title."""
+    path: str
+    """As Jellyfin sees it, which is a host path, not a container one."""
+    size_bytes: int = 0
+    resolution: str | None = None
+    """For a show, the most common one among its episodes."""
+    added_at: datetime | None = None
+    has_poster: bool = False
+    episode_count: int | None = None
+
+
+class LibraryTitlesResponse(BaseModel):
+    titles: list[LibraryTitle]
+
+
+class LibraryFile(BaseModel):
+    path: str
+    size_bytes: int = 0
+    season: int | None = None
+    episode: int | None = None
+    episode_end: int | None = None
+    """The last episode of a file that holds more than one."""
+
+
+class LibraryFilesResponse(BaseModel):
+    title: LibraryTitle
+    files: list[LibraryFile]
+
+
+class LibrarySelection(BaseModel):
+    """A whole title, one season of a show, or one episode."""
+
+    item_id: LibraryItemId
+    season: int | None = Field(default=None, ge=0)
+    episode: int | None = Field(default=None, ge=0)
+
+    @model_validator(mode="after")
+    def _episode_needs_season(self) -> Self:
+        if self.episode is not None and self.season is None:
+            raise ValueError("an episode needs its season")
+        return self
+
+
+class LibraryDeleteRequest(LibrarySelection):
+    fingerprint: str
+    """From the plan the user confirmed; a changed plan is refused."""
+    stop_following: bool = False
+
+
+class LibraryDeletionPlan(LibrarySelection):
+    title: str
+    media_type: MediaType
+    tmdb_id: int | None = None
+    files: list[str] = []
+    """Every file that would go, relative to the media type's folder."""
+    size_bytes: int = 0
+    torrent: bool = False
+    following: bool = False
+    """The show is on Auto-download."""
+    refused: str | None = None
+    fingerprint: str = ""
+
+
+class LibraryDeleteResult(BaseModel):
+    title: str
+    files_removed: int
+    bytes_freed: int
