@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-22
+
 ### Added
 
 - Library page: `LibraryTitle`, `LibraryFile`, `LibrarySelection`, `LibraryDeletionPlan` and the delete request and result (MickMarch/medialab#187).
