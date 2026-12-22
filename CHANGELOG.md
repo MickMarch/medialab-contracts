@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Media-ready messages: `NoticeDetail`, `NoticeState`, `NoticeOutcome`, `NoticeWarning` and
+  the pending, result and history models (MickMarch/medialab#206).
+
 ## [2.2.0] - 2026-12-21
 
 ### Added

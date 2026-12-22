@@ -28,6 +28,18 @@ from medialab_contracts.discover import (
 )
 from medialab_contracts.errors import CommonErrorCode, ErrorResponse
 from medialab_contracts.media import MediaType
+from medialab_contracts.notices import (
+    NoticeDetail,
+    NoticeOutcome,
+    NoticeResult,
+    NoticeResultsRequest,
+    NoticesResponse,
+    NoticeState,
+    NoticeView,
+    NoticeWarning,
+    PendingNotice,
+    PendingNoticesResponse,
+)
 from medialab_contracts.numbering import (
     EpisodeGroupInfo,
     EpisodeGroupsResponse,
@@ -103,6 +115,16 @@ from medialab_contracts.watchlist import (
 )
 
 __all__ = [
+    "NoticeDetail",
+    "NoticeOutcome",
+    "NoticeResult",
+    "NoticeResultsRequest",
+    "NoticeState",
+    "NoticeView",
+    "NoticeWarning",
+    "NoticesResponse",
+    "PendingNotice",
+    "PendingNoticesResponse",
     "API_KEY_HEADER",
     "API_PREFIX",
     "CREDENTIAL_DISCORD_TOKEN",
