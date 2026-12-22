@@ -24,6 +24,8 @@ class LibraryTitle(BaseModel):
     """None when Jellyfin has not matched the title."""
     path: str
     """As Jellyfin sees it, which is a host path, not a container one."""
+    paths: list[str] = []
+    """Every version of a movie, ``path`` among them; just the folder for a show."""
     size_bytes: int = 0
     resolution: str | None = None
     """For a show, the most common one among its episodes."""
