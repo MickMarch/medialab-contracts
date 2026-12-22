@@ -41,6 +41,7 @@ class LibraryTitlesResponse(BaseModel):
 class LibraryFile(BaseModel):
     path: str
     size_bytes: int = 0
+    resolution: str | None = None
     season: int | None = None
     episode: int | None = None
     episode_end: int | None = None
@@ -53,11 +54,14 @@ class LibraryFilesResponse(BaseModel):
 
 
 class LibrarySelection(BaseModel):
-    """A whole title, one season of a show, or one episode."""
+    """A whole title, one season of a show, one episode, or one file: a movie
+    or an episode can be there in several versions."""
 
     item_id: LibraryItemId
     season: int | None = Field(default=None, ge=0)
     episode: int | None = Field(default=None, ge=0)
+    path: str | None = None
+    """One of the title's ``LibraryFile`` paths, matched against them exactly."""
 
     @model_validator(mode="after")
     def _episode_needs_season(self) -> Self:
