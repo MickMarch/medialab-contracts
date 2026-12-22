@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `PlayState` with its response, restore request and result, to carry play positions across a rename (MickMarch/medialab#216).
+
 ## [2.4.0] - 2026-12-22
 
 ### Added

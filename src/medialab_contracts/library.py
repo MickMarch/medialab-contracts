@@ -94,3 +94,38 @@ class LibraryDeleteResult(BaseModel):
     title: str
     files_removed: int
     bytes_freed: int
+
+
+class PlayState(BaseModel):
+    """What one Jellyfin user did with a movie, an episode or a show. A rename
+    can give a title a new item id, so this is saved before one and put back
+    after it."""
+
+    user_id: LibraryItemId
+    season: int | None = None
+    episode: int | None = None
+    """Both None for the title itself."""
+    played: bool = False
+    play_count: int = 0
+    position_ticks: int = 0
+    last_played_at: datetime | None = None
+    favorite: bool = False
+
+
+class PlayStatesResponse(BaseModel):
+    playing: bool
+    """Someone is watching the title now."""
+    states: list[PlayState]
+    """Only those that hold something."""
+
+
+class PlayStatesRestoreRequest(BaseModel):
+    states: list[PlayState]
+
+
+class PlayStatesRestoreResult(BaseModel):
+    unchanged: int = 0
+    """Still there, or changed by the user since."""
+    restored: int = 0
+    missing: list[PlayState] = []
+    """Could not be put back: the user or the episode is not there."""

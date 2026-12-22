@@ -38,6 +38,10 @@ from medialab_contracts.library import (
     LibrarySelection,
     LibraryTitle,
     LibraryTitlesResponse,
+    PlayState,
+    PlayStatesResponse,
+    PlayStatesRestoreRequest,
+    PlayStatesRestoreResult,
 )
 from medialab_contracts.media import MediaType
 from medialab_contracts.notices import (
@@ -137,6 +141,10 @@ __all__ = [
     "LibrarySelection",
     "LibraryTitle",
     "LibraryTitlesResponse",
+    "PlayState",
+    "PlayStatesResponse",
+    "PlayStatesRestoreRequest",
+    "PlayStatesRestoreResult",
     "NoticeDetail",
     "NoticeOutcome",
     "NoticeResult",
