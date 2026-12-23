@@ -26,6 +26,13 @@ from medialab_contracts.discover import (
     PosterSize,
     poster_url,
 )
+from medialab_contracts.downloads import (
+    BestDownloadRequest,
+    BestDownloadResult,
+    DownloadOffer,
+    ExistingCopy,
+    ReleaseQuality,
+)
 from medialab_contracts.errors import CommonErrorCode, ErrorResponse
 from medialab_contracts.library import (
     LIBRARY_ITEM_ID_PATTERN,
@@ -134,6 +141,12 @@ from medialab_contracts.watchlist import (
     FollowStart,
     FollowStartMode,
     FollowState,
+    MovieAvailability,
+    MovieFollowOptions,
+    MovieFollowRequest,
+    MovieFollowState,
+    MovieQuality,
+    MovieStage,
     SeasonDecisionRequest,
     SeasonFollowMode,
     SeasonFollowState,
@@ -145,6 +158,17 @@ from medialab_contracts.watchlist import (
 )
 
 __all__ = [
+    "BestDownloadRequest",
+    "BestDownloadResult",
+    "DownloadOffer",
+    "ExistingCopy",
+    "ReleaseQuality",
+    "MovieAvailability",
+    "MovieFollowOptions",
+    "MovieFollowRequest",
+    "MovieFollowState",
+    "MovieQuality",
+    "MovieStage",
     "Leftover",
     "LeftoverKind",
     "LeftoversRemoveRequest",
