@@ -55,6 +55,8 @@ class PendingNotice(BaseModel):
     content: str
     nonce: str
     """The same on every attempt, so Discord drops a quick repeat."""
+    show_menu: bool = False
+    """The bot's menu goes with it, as in the first message to a new person."""
 
 
 class PendingNoticesResponse(BaseModel):
