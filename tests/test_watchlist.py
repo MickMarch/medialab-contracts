@@ -14,6 +14,10 @@ from medialab_contracts import (
     FollowStartMode,
     FollowState,
     MediaType,
+    MovieFollowRequest,
+    MovieFollowState,
+    MovieQuality,
+    MovieStage,
     SeasonDecisionRequest,
     SeasonFollowMode,
     SeasonFollowState,
@@ -124,3 +128,19 @@ class TestPickResolutions:
 
     def test_contains_the_follow_default(self):
         assert DEFAULT_FOLLOW_RESOLUTION in PICK_RESOLUTIONS
+
+
+class TestMovieFollow:
+    def test_defaults_wait_for_the_home_release(self) -> None:
+        request = MovieFollowRequest()
+        assert request.quality is MovieQuality.HOME
+        assert request.resolution == DEFAULT_FOLLOW_RESOLUTION
+
+    def test_an_item_stored_before_movies_still_parses(self) -> None:
+        old = {"tmdb_id": 1, "media_type": "movie", "title": "Heat", "added_at": NOW}
+        assert WatchlistItem.model_validate(old).movie is None
+
+    def test_state_starts_waiting(self) -> None:
+        state = MovieFollowState(followed_at=NOW)
+        assert state.stage is MovieStage.WAITING
+        assert state.availability.home_date is None

@@ -1,7 +1,7 @@
-"""The watchlist owned by the orchestrator: saved titles kept for later, and
-followed shows whose new episodes are downloaded automatically."""
+"""The watchlist owned by the orchestrator: the shows and movies that are
+downloaded automatically."""
 
-from datetime import datetime
+from datetime import date, datetime
 from enum import Enum
 
 from pydantic import BaseModel, field_validator, model_validator
@@ -17,6 +17,7 @@ PICK_RESOLUTIONS: tuple[str, ...] = ("4K", DEFAULT_FOLLOW_RESOLUTION, "720p")
 class WatchlistKind(str, Enum):
     SAVED = "saved"
     FOLLOWING = "following"
+    """Downloaded automatically, a show or a movie."""
 
 
 class FollowStartMode(str, Enum):
@@ -76,6 +77,55 @@ class FollowState(FollowOptions):
     """The last episode code this follow submitted, e.g. ``S02E05``."""
 
 
+class MovieQuality(str, Enum):
+    HOME = "home"
+    """Wait for the digital or disc version."""
+    CAM_FIRST = "cam_first"
+    """Take a cinema recording as soon as there is one, and replace it later."""
+
+
+class MovieStage(str, Enum):
+    """Where an automatically downloaded movie stands."""
+
+    WAITING = "waiting"
+    """Nothing to search for yet."""
+    SEARCHING = "searching"
+    DOWNLOADING = "downloading"
+    HAS_CAM = "has_cam"
+    """A cinema recording is in the library until the home release is out."""
+    REPLACING = "replacing"
+    """The home release is downloading; the cam goes once it is there."""
+    STOPPED = "stopped"
+    """Its download failed or was deleted; Retry searches again."""
+
+
+class MovieAvailability(BaseModel):
+    """When a movie can be had, from TMDB's release dates; the earliest in any
+    region. ``None`` when TMDB has no such date."""
+
+    cinema_date: date | None = None
+    home_date: date | None = None
+    """Digital or on disc."""
+
+
+class MovieFollowOptions(BaseModel):
+    quality: MovieQuality = MovieQuality.HOME
+    resolution: str = DEFAULT_FOLLOW_RESOLUTION
+
+
+class MovieFollowRequest(MovieFollowOptions):
+    """Body of ``PUT /watchlist/movie/{tmdb_id}/follow``."""
+
+
+class MovieFollowState(MovieFollowOptions):
+    paused: bool = False
+    followed_at: datetime
+    last_checked_at: datetime | None = None
+    stage: MovieStage = MovieStage.WAITING
+    availability: MovieAvailability = MovieAvailability()
+    """As of the last check."""
+
+
 class WatchlistAddRequest(BaseModel):
     """Body of ``PUT /watchlist/{media_type}/{tmdb_id}``; stored so listing never calls TMDB."""
 
@@ -96,6 +146,9 @@ class WatchlistItem(BaseModel):
     added_at: datetime
     in_library: bool = False
     follow: FollowState | None = None
+    """Set for a followed show."""
+    movie: MovieFollowState | None = None
+    """Set for a followed movie."""
 
 
 class WatchlistResponse(BaseModel):
