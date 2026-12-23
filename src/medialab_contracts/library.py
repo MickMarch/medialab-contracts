@@ -206,3 +206,44 @@ class TidyRun(BaseModel):
 class TidyRunResponse(BaseModel):
     run: TidyRun | None = None
     """The last one."""
+
+
+class LeftoverKind(str, Enum):
+    FOLDER = "folder"
+    """A title's folder without a video."""
+    TEXT = "text"
+    SAMPLE = "sample"
+    PROGRAM = "program"
+    DOWNLOAD = "download"
+    """Still in the staging folder, with no job that needs it."""
+    TORRENT = "torrent"
+    """Listed by qBittorrent, with no job that needs it."""
+
+
+class Leftover(BaseModel):
+    kind: LeftoverKind
+    name: str
+    reason: str
+    """Why it is one, and what is not certain about it."""
+    files: list[str] = []
+    """What would go, relative to the media folder."""
+    size_bytes: int = 0
+    suggested: bool = False
+    """Safe to remove as far as medialab can tell."""
+    fingerprint: str
+
+
+class LeftoversResponse(BaseModel):
+    leftovers: list[Leftover]
+
+
+class LeftoversRemoveRequest(BaseModel):
+    fingerprints: list[str] = Field(min_length=1)
+    """Of the listed leftovers to remove; one that changed since is kept."""
+
+
+class LeftoversRemoveResult(BaseModel):
+    removed: int
+    bytes_freed: int
+    problems: list[str] = []
+    """What was kept after all, and why."""

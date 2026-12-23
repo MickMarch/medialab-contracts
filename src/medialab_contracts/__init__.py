@@ -29,6 +29,11 @@ from medialab_contracts.discover import (
 from medialab_contracts.errors import CommonErrorCode, ErrorResponse
 from medialab_contracts.library import (
     LIBRARY_ITEM_ID_PATTERN,
+    Leftover,
+    LeftoverKind,
+    LeftoversRemoveRequest,
+    LeftoversRemoveResult,
+    LeftoversResponse,
     LibraryDeleteRequest,
     LibraryDeleteResult,
     LibraryDeletionPlan,
@@ -140,6 +145,11 @@ from medialab_contracts.watchlist import (
 )
 
 __all__ = [
+    "Leftover",
+    "LeftoverKind",
+    "LeftoversRemoveRequest",
+    "LeftoversRemoveResult",
+    "LeftoversResponse",
     "LIBRARY_ITEM_ID_PATTERN",
     "LibraryDeleteRequest",
     "LibraryDeleteResult",
