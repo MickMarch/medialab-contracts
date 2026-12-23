@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.7.0] - 2026-12-22
+
 ### Added
 
 - Movies that download automatically: `MovieFollowRequest`, `MovieFollowState` on `WatchlistItem.movie`, `MovieQuality`, `MovieStage` and `MovieAvailability` (MickMarch/medialab#205).
