@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Suggestions while typing: `SuggestKind`, `Suggestion`, `SuggestionsResponse`, `SUGGEST_QUERY_MIN_LENGTH` and `SUGGESTIONS_MAX`; `BotPerson.messages_on` (MickMarch/medialab#237).
+- Suggestions while typing: `SuggestKind`, `Suggestion`, `SuggestionsResponse`, `SUGGEST_QUERY_MIN_LENGTH`, `SUGGEST_QUERY_MAX_LENGTH` and `SUGGESTIONS_MAX`; `BotPerson.messages_on` (MickMarch/medialab#237).
 
 ## [2.8.0] - 2026-12-23
 

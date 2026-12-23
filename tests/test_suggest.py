@@ -20,8 +20,8 @@ def test_a_suggestion_without_a_media_type_is_a_person():
     assert person.media_type is None
 
 
-def test_messages_are_off_for_a_gateway_that_does_not_say():
+def test_a_gateway_that_does_not_say_whether_messages_are_on():
     person = BotPerson(
         discord_user_id="1", username="mick", display_name="Mick", state=BotPersonState.APPROVED
     )
-    assert person.messages_on is False
+    assert person.messages_on is None

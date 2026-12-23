@@ -133,6 +133,7 @@ from medialab_contracts.shows import (
     still_url,
 )
 from medialab_contracts.suggest import (
+    SUGGEST_QUERY_MAX_LENGTH,
     SUGGEST_QUERY_MIN_LENGTH,
     SUGGESTIONS_MAX,
     Suggestion,
@@ -314,6 +315,7 @@ __all__ = [
     "still_url",
     "youtube_embed_url",
     "SUGGESTIONS_MAX",
+    "SUGGEST_QUERY_MAX_LENGTH",
     "SUGGEST_QUERY_MIN_LENGTH",
     "SuggestKind",
     "Suggestion",

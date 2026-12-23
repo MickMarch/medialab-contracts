@@ -7,6 +7,7 @@ from pydantic import BaseModel
 from medialab_contracts.media import MediaType
 
 SUGGEST_QUERY_MIN_LENGTH = 3
+SUGGEST_QUERY_MAX_LENGTH = 100
 SUGGESTIONS_MAX = 7
 
 
