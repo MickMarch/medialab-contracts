@@ -1,5 +1,12 @@
 """Shared Pydantic models, enums and wire constants for the medialab service suite."""
 
+from medialab_contracts.bot_people import (
+    BOT_NAME_MAX_LENGTH,
+    BotPeopleResponse,
+    BotPerson,
+    BotPersonSeenRequest,
+    BotPersonState,
+)
 from medialab_contracts.constants import (
     API_KEY_HEADER,
     API_PREFIX,
@@ -158,6 +165,11 @@ from medialab_contracts.watchlist import (
 )
 
 __all__ = [
+    "BOT_NAME_MAX_LENGTH",
+    "BotPeopleResponse",
+    "BotPerson",
+    "BotPersonSeenRequest",
+    "BotPersonState",
     "BestDownloadRequest",
     "BestDownloadResult",
     "DownloadOffer",
