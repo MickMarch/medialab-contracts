@@ -34,6 +34,9 @@ class BotPerson(BaseModel):
     state: BotPersonState
     last_seen_at: datetime | None = None
     """When they last wrote to the bot; ``None`` until they do."""
+    messages_on: bool | None = None
+    """Whether they are told when new media is ready; ``None`` from a gateway
+    that does not say."""
 
 
 class BotPeopleResponse(BaseModel):
