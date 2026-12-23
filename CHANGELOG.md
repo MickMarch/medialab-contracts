@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.8.0] - 2026-12-23
+
 ### Added
 
 - Who may use the Discord bot: `BotPerson`, `BotPersonState`, `BotPersonSeenRequest` and `BotPeopleResponse`; `PendingNotice.show_menu` (MickMarch/medialab#213).
