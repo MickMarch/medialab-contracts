@@ -116,6 +116,13 @@ class MovieFollowOptions(BaseModel):
 class MovieFollowRequest(MovieFollowOptions):
     """Body of ``PUT /watchlist/movie/{tmdb_id}/follow``."""
 
+    @field_validator("resolution")
+    @classmethod
+    def _can_be_picked(cls, value: str) -> str:
+        if value not in PICK_RESOLUTIONS:
+            raise ValueError(f"resolution must be one of {', '.join(PICK_RESOLUTIONS)}")
+        return value
+
 
 class MovieFollowState(MovieFollowOptions):
     paused: bool = False

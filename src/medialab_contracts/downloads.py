@@ -56,3 +56,6 @@ class BestDownloadResult(BaseModel):
     job_id: str | None = None
     release_name: str | None = None
     offer: DownloadOffer | None = None
+    not_out_yet: bool = False
+    """A movie before its home release: nothing was looked for, since whatever is
+    found by then is a cinema recording or a fake."""

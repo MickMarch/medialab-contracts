@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Movies that download automatically: `MovieFollowRequest`, `MovieFollowState` on `WatchlistItem.movie`, `MovieQuality`, `MovieStage` and `MovieAvailability` (MickMarch/medialab#205).
-- One-tap download: `BestDownloadRequest`, `BestDownloadResult`, `DownloadOffer`, `ReleaseQuality`, and `ExistingCopy` for a movie that is in the library already (MickMarch/medialab#215).
+- One-tap download: `BestDownloadRequest`, `BestDownloadResult` (with `not_out_yet`), `DownloadOffer`, `ReleaseQuality`, and `ExistingCopy` for a movie that is in the library already (MickMarch/medialab#215).
 
 ## [2.6.0] - 2026-12-22
 
