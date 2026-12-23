@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.6.0] - 2026-12-22
+
 ### Added
 
 - `Leftover` with its list, removal request and result: files and torrents that belong to nothing anymore (MickMarch/medialab#219).
