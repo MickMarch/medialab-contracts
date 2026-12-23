@@ -132,6 +132,13 @@ from medialab_contracts.shows import (
     ShowBrowseResponse,
     still_url,
 )
+from medialab_contracts.suggest import (
+    SUGGEST_QUERY_MIN_LENGTH,
+    SUGGESTIONS_MAX,
+    Suggestion,
+    SuggestionsResponse,
+    SuggestKind,
+)
 from medialab_contracts.transfers import TransferHashInfo, TransferInfo
 from medialab_contracts.videos import (
     YOUTUBE_EMBED_BASE_URL,
@@ -306,4 +313,9 @@ __all__ = [
     "poster_url",
     "still_url",
     "youtube_embed_url",
+    "SUGGESTIONS_MAX",
+    "SUGGEST_QUERY_MIN_LENGTH",
+    "SuggestKind",
+    "Suggestion",
+    "SuggestionsResponse",
 ]
