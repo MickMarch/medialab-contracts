@@ -7,7 +7,7 @@ from datetime import date
 from pydantic import BaseModel
 
 from medialab_contracts.discover import TMDB_IMAGE_BASE_URL
-from medialab_contracts.watchlist import SubmissionState, WatchlistKind
+from medialab_contracts.watchlist import FollowLevel, SubmissionState, WatchlistKind
 
 STILL_SIZE = "w300"
 """TMDB image width for episode stills."""
@@ -86,4 +86,6 @@ class ShowBrowseResponse(BaseModel):
     next_episode: Episode | None = None
     on_watchlist: bool = False
     watchlist_kind: WatchlistKind | None = None
+    follow_level: FollowLevel | None = None
+    """Set when the title is followed."""
     in_library: bool = False

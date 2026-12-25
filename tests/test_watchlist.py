@@ -1,6 +1,6 @@
 """Tests for the watchlist models."""
 
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 
 import pytest
 from pydantic import ValidationError
@@ -9,6 +9,7 @@ from medialab_contracts import (
     DEFAULT_FOLLOW_RESOLUTION,
     PICK_RESOLUTIONS,
     DiscoverItem,
+    FollowLevel,
     FollowRequest,
     FollowStart,
     FollowStartMode,
@@ -17,11 +18,14 @@ from medialab_contracts import (
     MovieFollowRequest,
     MovieFollowState,
     MovieQuality,
+    MovieReleaseState,
     MovieStage,
+    ReleaseKind,
     SeasonDecisionRequest,
     SeasonFollowMode,
     SeasonFollowState,
     SubmissionState,
+    UpcomingRelease,
     WatchlistAddRequest,
     WatchlistItem,
     WatchlistKind,
@@ -144,3 +148,47 @@ class TestMovieFollow:
         state = MovieFollowState(followed_at=NOW)
         assert state.stage is MovieStage.WAITING
         assert state.availability.home_date is None
+
+
+class TestFollowLevel:
+    @pytest.mark.parametrize(
+        ("paused", "level"), [(True, FollowLevel.UPDATES), (False, FollowLevel.DOWNLOAD)]
+    )
+    def test_a_paused_follow_only_reports(self, paused: bool, level: FollowLevel) -> None:
+        assert FollowLevel.of(paused) is level
+
+    def test_a_request_without_a_level_keeps_the_one_there_is(self) -> None:
+        start = FollowStart(mode=FollowStartMode.NEW_ONLY)
+        assert MovieFollowRequest().level is None and FollowRequest(start=start).level is None
+
+
+class TestUpcoming:
+    BASE = {"tmdb_id": 1, "media_type": "show", "title": "Silo", "day": date(2027, 1, 2)}
+
+    @pytest.mark.parametrize(
+        ("kind", "numbers"),
+        [
+            (ReleaseKind.CINEMA, {}),
+            (ReleaseKind.HOME, {}),
+            (ReleaseKind.SEASON_START, {"season": 4}),
+            (ReleaseKind.EPISODE, {"season": 4, "episode": 2}),
+        ],
+    )
+    def test_each_kind_has_its_numbers(self, kind: ReleaseKind, numbers: dict[str, int]) -> None:
+        assert UpcomingRelease(kind=kind, **self.BASE, **numbers).kind is kind
+
+    @pytest.mark.parametrize(
+        ("kind", "numbers"),
+        [
+            (ReleaseKind.HOME, {"season": 1}),
+            (ReleaseKind.SEASON_START, {}),
+            (ReleaseKind.SEASON_START, {"season": 4, "episode": 1}),
+            (ReleaseKind.EPISODE, {"season": 4}),
+        ],
+    )
+    def test_wrong_numbers_are_refused(self, kind: ReleaseKind, numbers: dict[str, int]) -> None:
+        with pytest.raises(ValidationError):
+            UpcomingRelease(kind=kind, **self.BASE, **numbers)
+
+    def test_a_movie_is_not_out_until_someone_says_so(self) -> None:
+        assert not MovieReleaseState().out_at_home and not MovieReleaseState().in_cinemas

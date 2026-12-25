@@ -17,7 +17,18 @@ PICK_RESOLUTIONS: tuple[str, ...] = ("4K", DEFAULT_FOLLOW_RESOLUTION, "720p")
 class WatchlistKind(str, Enum):
     SAVED = "saved"
     FOLLOWING = "following"
-    """Downloaded automatically, a show or a movie."""
+    """Followed, a show or a movie; the level says whether it is downloaded too."""
+
+
+class FollowLevel(str, Enum):
+    DOWNLOAD = "download"
+    """Download automatically."""
+    UPDATES = "updates"
+    """Only news about release dates. Stored as a paused follow."""
+
+    @classmethod
+    def of(cls, paused: bool) -> "FollowLevel":
+        return cls.UPDATES if paused else cls.DOWNLOAD
 
 
 class FollowStartMode(str, Enum):
@@ -68,6 +79,9 @@ class FollowOptions(BaseModel):
 class FollowRequest(FollowOptions):
     """Body of ``PUT /watchlist/show/{tmdb_id}/follow``."""
 
+    level: FollowLevel | None = None
+    """``None`` keeps the level of a followed title; a new one downloads."""
+
 
 class FollowState(FollowOptions):
     paused: bool = False
@@ -108,6 +122,15 @@ class MovieAvailability(BaseModel):
     """Digital or on disc."""
 
 
+class MovieReleaseState(MovieAvailability):
+    """``GET /watchlist/movie/{tmdb_id}/release``: which buttons fit a movie."""
+
+    in_cinemas: bool = False
+    """Out in cinemas and not yet at home."""
+    out_at_home: bool = False
+    """Also true for an older film without a listed home release."""
+
+
 class MovieFollowOptions(BaseModel):
     quality: MovieQuality = MovieQuality.HOME
     resolution: str = DEFAULT_FOLLOW_RESOLUTION
@@ -115,6 +138,9 @@ class MovieFollowOptions(BaseModel):
 
 class MovieFollowRequest(MovieFollowOptions):
     """Body of ``PUT /watchlist/movie/{tmdb_id}/follow``."""
+
+    level: FollowLevel | None = None
+    """``None`` keeps the level of a followed title; a new one downloads."""
 
     @field_validator("resolution")
     @classmethod
@@ -204,3 +230,46 @@ class SeasonDecisionRequest(BaseModel):
         if mode is SeasonFollowMode.PACK_NOT_FOUND:
             raise ValueError("pack_not_found is set by the poll, not chosen.")
         return mode
+
+
+class ReleaseKind(str, Enum):
+    CINEMA = "cinema"
+    HOME = "home"
+    EPISODE = "episode"
+    SEASON_START = "season_start"
+
+
+class FollowedTitle(BaseModel):
+    tmdb_id: int
+    media_type: MediaType
+    title: str
+    year: str | None = None
+    poster_path: str | None = None
+    level: FollowLevel = FollowLevel.DOWNLOAD
+
+
+class UpcomingRelease(FollowedTitle):
+    kind: ReleaseKind
+    day: date
+    season: int | None = None
+    episode: int | None = None
+
+    @model_validator(mode="after")
+    def _validate_scope(self) -> "UpcomingRelease":
+        needs_season = self.kind in (ReleaseKind.EPISODE, ReleaseKind.SEASON_START)
+        if needs_season != (self.season is not None):
+            raise ValueError("season is set for a show's release, and only then")
+        if (self.kind is ReleaseKind.EPISODE) != (self.episode is not None):
+            raise ValueError("episode is set for an episode, and only then")
+        return self
+
+
+class UpcomingResponse(BaseModel):
+    """``GET /watchlist/upcoming``: the dates ahead of everything followed."""
+
+    releases: list[UpcomingRelease]
+    """Soonest first."""
+    undated: list[FollowedTitle]
+    """Followed, with no date ahead; by title."""
+    read_at: datetime | None = None
+    """When the dates were last read; ``None`` before the first reading."""
