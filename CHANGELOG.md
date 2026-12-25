@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `UpcomingResponse.in_cinemas` with `MovieInCinemas`, and `UndatedTitle`, which says what a title without a date waits for (MickMarch/medialab#247).
+
 ## [2.11.0] - 2026-12-25
 
 ### Added

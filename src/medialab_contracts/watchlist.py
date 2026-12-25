@@ -278,13 +278,34 @@ class EndedTitle(FollowedTitle):
     ending: TitleEnding
 
 
+class MovieInCinemas(FollowedTitle):
+    home_date: date | None = None
+    """When it is out at home; ``None`` without a date yet."""
+
+
+class UndatedTitle(FollowedTitle):
+    """Nothing about a movie means that it has no release date."""
+
+    is_read: bool = False
+    """False until its dates were read; the rest is unknown then."""
+    awaited_season: int | None = None
+    """The season that is announced without a date."""
+    is_rest_of_season: bool = False
+    """Part of ``awaited_season`` was out already."""
+    last_episode_on: date | None = None
+    """When a show had its latest episode."""
+
+
 class UpcomingResponse(BaseModel):
     """``GET /watchlist/upcoming``: the dates ahead of everything followed."""
 
     releases: list[UpcomingRelease]
     """Soonest first."""
-    undated: list[FollowedTitle]
-    """Followed, with no date ahead; by title."""
+    in_cinemas: list[MovieInCinemas] = []
+    """Playing now; the next one at home first. One with a home date is in ``releases`` too."""
+    undated: list[UndatedTitle]
+    """Followed, not in cinemas and with no date ahead; an announced season
+    first, then by title."""
     ended: list[EndedTitle] = []
     """Cancelled titles, then the shows that have ended; each by title."""
     read_at: datetime | None = None
