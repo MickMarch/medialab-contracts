@@ -7,15 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Following: `FollowLevel`, `level` on both follow requests, `follow_level` on
+  titles, `MovieReleaseState`, and the release dates ahead: `ReleaseKind`,
+  `FollowedTitle`, `UpcomingRelease`, `UpcomingResponse` (MickMarch/medialab#242).
+
 ## [2.10.0] - 2026-12-25
 
 ### Added
 
 - `DiscoverList`: the Discover lists that are not genres, and `GenresResponse.lists`
   with the ones on offer today (MickMarch/medialab#241).
-- Following: `FollowLevel`, `level` on both follow requests, `follow_level` on
-  titles, `MovieReleaseState`, and the release dates ahead: `ReleaseKind`,
-  `FollowedTitle`, `UpcomingRelease`, `UpcomingResponse` (MickMarch/medialab#242).
 
 ## [2.9.0] - 2026-12-23
 
