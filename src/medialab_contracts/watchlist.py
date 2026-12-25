@@ -120,6 +120,7 @@ class MovieAvailability(BaseModel):
     cinema_date: date | None = None
     home_date: date | None = None
     """Digital or on disc."""
+    is_cancelled: bool = False
 
 
 class MovieReleaseState(MovieAvailability):
@@ -266,13 +267,13 @@ class UpcomingRelease(FollowedTitle):
         return self
 
 
-class ShowEnding(str, Enum):
+class TitleEnding(str, Enum):
     CANCELLED = "cancelled"
     ENDED = "ended"
 
 
 class EndedTitle(FollowedTitle):
-    ending: ShowEnding
+    ending: TitleEnding
 
 
 class UpcomingResponse(BaseModel):
@@ -283,6 +284,6 @@ class UpcomingResponse(BaseModel):
     undated: list[FollowedTitle]
     """Followed, with no date ahead; by title."""
     ended: list[EndedTitle] = []
-    """Shows with nothing more to come: the cancelled ones first, then by title."""
+    """Cancelled titles, then the shows that have ended; each by title."""
     read_at: datetime | None = None
     """When the dates were last read; ``None`` before the first reading."""
