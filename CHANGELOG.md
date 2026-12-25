@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `DiscoverList`: the Discover lists that are not genres, and `GenresResponse.lists`
+  with the ones on offer today (MickMarch/medialab#241).
+
 ## [2.9.0] - 2026-12-23
 
 ### Added
