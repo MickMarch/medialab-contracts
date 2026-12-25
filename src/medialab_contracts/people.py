@@ -68,6 +68,8 @@ class CrewMember(BaseModel):
 class TitleDetail(BaseModel):
     media_type: MediaType
     tmdb_id: int
+    imdb_id: str | None = None
+    """None when TMDB has none, or from a service that does not send it yet."""
     title: str
     year: str | None = None
     tagline: str = ""
