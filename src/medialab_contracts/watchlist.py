@@ -246,6 +246,8 @@ class FollowedTitle(BaseModel):
     year: str | None = None
     poster_path: str | None = None
     level: FollowLevel = FollowLevel.DOWNLOAD
+    in_cinemas: bool = False
+    """A movie out in cinemas and not yet at home."""
 
 
 class UpcomingRelease(FollowedTitle):
