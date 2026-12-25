@@ -286,6 +286,8 @@ class MovieInCinemas(FollowedTitle):
 class UndatedTitle(FollowedTitle):
     """Nothing about a movie means that it has no release date."""
 
+    is_read: bool = False
+    """False until its dates were read; the rest is unknown then."""
     awaited_season: int | None = None
     """The season that is announced without a date."""
     is_rest_of_season: bool = False
