@@ -158,6 +158,8 @@ class MovieFollowState(MovieFollowOptions):
     stage: MovieStage = MovieStage.WAITING
     availability: MovieAvailability = MovieAvailability()
     """As of the last check."""
+    release: MovieReleaseState | None = None
+    """As of the last daily reading of the dates, which also covers updates only."""
 
 
 class WatchlistAddRequest(BaseModel):

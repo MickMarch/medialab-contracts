@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Following: `FollowLevel`, `level` on both follow requests, `follow_level` on
-  titles, `MovieReleaseState`, and the release dates ahead: `ReleaseKind`,
+  titles, `MovieReleaseState` (also on `MovieFollowState.release`), and the release dates ahead: `ReleaseKind`,
   `FollowedTitle`, `UpcomingRelease`, `UpcomingResponse`, and for what was
   cancelled or has ended `TitleEnding`, `EndedTitle` and
   `MovieAvailability.is_cancelled` (MickMarch/medialab#242).
