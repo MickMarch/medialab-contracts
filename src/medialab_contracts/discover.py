@@ -51,8 +51,22 @@ class Genre(BaseModel):
     name: str
 
 
+class DiscoverList(str, Enum):
+    """A Discover list that is not a genre. See ``docs/specs/discover-lists.md``."""
+
+    TRENDING = "trending"
+    VALENTINES = "valentines"
+    SUMMER = "summer"
+    HALLOWEEN = "halloween"
+    CHRISTMAS = "christmas"
+    WINTER = "winter"
+    KIDS = "kids"
+
+
 class GenresResponse(BaseModel):
     genres: list[Genre]
+    lists: list[DiscoverList] = [DiscoverList.TRENDING]
+    """The lists on offer today, in the order to show them."""
 
 
 class LibraryTmdbIdsResponse(BaseModel):

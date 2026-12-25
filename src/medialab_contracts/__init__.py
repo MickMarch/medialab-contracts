@@ -26,6 +26,7 @@ from medialab_contracts.credentials import (
 from medialab_contracts.discover import (
     TMDB_IMAGE_BASE_URL,
     DiscoverItem,
+    DiscoverList,
     DiscoverResponse,
     Genre,
     GenresResponse,
@@ -244,6 +245,7 @@ __all__ = [
     "DEFAULT_CREDITS_PAGE_SIZE",
     "DEFAULT_FOLLOW_RESOLUTION",
     "DiscoverItem",
+    "DiscoverList",
     "DiscoverResponse",
     "ETA_UNKNOWN_SECONDS",
     "Episode",

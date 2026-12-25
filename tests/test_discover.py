@@ -5,6 +5,7 @@ from datetime import UTC, datetime
 from medialab_contracts import (
     TMDB_IMAGE_BASE_URL,
     DiscoverItem,
+    DiscoverList,
     DiscoverResponse,
     Genre,
     GenresResponse,
@@ -62,6 +63,13 @@ class TestGenres:
         response = GenresResponse(genres=[Genre(id=878, name="Science Fiction")])
         assert response.genres[0].id == 878
         assert response.genres[0].name == "Science Fiction"
+
+    def test_a_service_that_names_no_lists_has_trending(self) -> None:
+        assert GenresResponse(genres=[]).lists == [DiscoverList.TRENDING]
+
+    def test_lists_travel_by_name(self) -> None:
+        response = GenresResponse(genres=[], lists=[DiscoverList.CHRISTMAS, DiscoverList.KIDS])
+        assert response.model_dump(mode="json")["lists"] == ["christmas", "kids"]
 
 
 class TestLibraryTmdbIds:
