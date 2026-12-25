@@ -8,7 +8,7 @@ from pydantic import BaseModel
 
 from medialab_contracts.discover import TMDB_IMAGE_BASE_URL
 from medialab_contracts.media import MediaType
-from medialab_contracts.watchlist import WatchlistKind
+from medialab_contracts.watchlist import FollowLevel, WatchlistKind
 
 PEOPLE_PAGE_SIZES: tuple[int, ...] = (10, 20, 50)
 """Credits per page a person page offers."""
@@ -92,6 +92,8 @@ class TitleDetail(BaseModel):
     crew: list[CrewMember] = []
     on_watchlist: bool = False
     watchlist_kind: WatchlistKind | None = None
+    follow_level: FollowLevel | None = None
+    """Set when the title is followed."""
     in_library: bool = False
 
 
@@ -111,6 +113,8 @@ class PersonCredit(BaseModel):
     """A TV acting credit of a few episodes and nothing else; sorted last by popularity."""
     on_watchlist: bool = False
     watchlist_kind: WatchlistKind | None = None
+    follow_level: FollowLevel | None = None
+    """Set when the title is followed."""
     in_library: bool = False
 
 

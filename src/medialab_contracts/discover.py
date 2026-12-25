@@ -7,7 +7,7 @@ from enum import Enum
 from pydantic import BaseModel
 
 from medialab_contracts.media import MediaType
-from medialab_contracts.watchlist import WatchlistKind
+from medialab_contracts.watchlist import FollowLevel, WatchlistKind
 
 TMDB_IMAGE_BASE_URL = "https://image.tmdb.org/t/p"
 
@@ -36,6 +36,8 @@ class DiscoverItem(BaseModel):
     poster_path: str | None = None
     on_watchlist: bool = False
     watchlist_kind: WatchlistKind | None = None
+    follow_level: FollowLevel | None = None
+    """Set when the title is followed."""
     in_library: bool = False
 
 
