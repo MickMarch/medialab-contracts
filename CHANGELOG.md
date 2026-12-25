@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.10.0] - 2026-12-25
+
 ### Added
 
 - `DiscoverList`: the Discover lists that are not genres, and `GenresResponse.lists`
