@@ -266,6 +266,15 @@ class UpcomingRelease(FollowedTitle):
         return self
 
 
+class ShowEnding(str, Enum):
+    CANCELLED = "cancelled"
+    ENDED = "ended"
+
+
+class EndedTitle(FollowedTitle):
+    ending: ShowEnding
+
+
 class UpcomingResponse(BaseModel):
     """``GET /watchlist/upcoming``: the dates ahead of everything followed."""
 
@@ -273,5 +282,7 @@ class UpcomingResponse(BaseModel):
     """Soonest first."""
     undated: list[FollowedTitle]
     """Followed, with no date ahead; by title."""
+    ended: list[EndedTitle] = []
+    """Shows with nothing more to come: the cancelled ones first, then by title."""
     read_at: datetime | None = None
     """When the dates were last read; ``None`` before the first reading."""

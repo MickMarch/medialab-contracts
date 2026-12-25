@@ -11,7 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Following: `FollowLevel`, `level` on both follow requests, `follow_level` on
   titles, `MovieReleaseState`, and the release dates ahead: `ReleaseKind`,
-  `FollowedTitle`, `UpcomingRelease`, `UpcomingResponse` (MickMarch/medialab#242).
+  `FollowedTitle`, `UpcomingRelease`, `UpcomingResponse`, and for a show that is
+  over `ShowEnding` and `EndedTitle` (MickMarch/medialab#242).
 
 ## [2.10.0] - 2026-12-25
 

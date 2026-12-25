@@ -152,6 +152,7 @@ from medialab_contracts.videos import (
 from medialab_contracts.watchlist import (
     DEFAULT_FOLLOW_RESOLUTION,
     PICK_RESOLUTIONS,
+    EndedTitle,
     FollowedTitle,
     FollowLevel,
     FollowOptions,
@@ -170,6 +171,7 @@ from medialab_contracts.watchlist import (
     SeasonDecisionRequest,
     SeasonFollowMode,
     SeasonFollowState,
+    ShowEnding,
     SubmissionState,
     UpcomingRelease,
     UpcomingResponse,
@@ -180,10 +182,12 @@ from medialab_contracts.watchlist import (
 )
 
 __all__ = [
+    "EndedTitle",
     "FollowedTitle",
     "FollowLevel",
     "MovieReleaseState",
     "ReleaseKind",
+    "ShowEnding",
     "UpcomingRelease",
     "UpcomingResponse",
     "BOT_NAME_MAX_LENGTH",

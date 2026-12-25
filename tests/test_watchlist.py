@@ -26,6 +26,7 @@ from medialab_contracts import (
     SeasonFollowState,
     SubmissionState,
     UpcomingRelease,
+    UpcomingResponse,
     WatchlistAddRequest,
     WatchlistItem,
     WatchlistKind,
@@ -189,6 +190,9 @@ class TestUpcoming:
     def test_wrong_numbers_are_refused(self, kind: ReleaseKind, numbers: dict[str, int]) -> None:
         with pytest.raises(ValidationError):
             UpcomingRelease(kind=kind, **self.BASE, **numbers)
+
+    def test_an_older_gateway_names_no_ended_shows(self) -> None:
+        assert UpcomingResponse.model_validate({"releases": [], "undated": []}).ended == []
 
     def test_a_movie_is_not_out_until_someone_says_so(self) -> None:
         assert not MovieReleaseState().out_at_home and not MovieReleaseState().in_cinemas
