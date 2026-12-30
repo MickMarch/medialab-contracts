@@ -12,6 +12,9 @@ API_PREFIX = "/api/v1"
 API_KEY_HEADER = "X-API-Key"
 """Header carrying the static inter-service API key."""
 
+PERSON_HEADER = "X-Medialab-Person"
+"""Header that says who a call is for. Believed only next to the API key."""
+
 HEALTH_PATH = f"{API_PREFIX}/health"
 """The one unauthenticated endpoint on every service."""
 

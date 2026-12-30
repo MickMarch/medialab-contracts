@@ -21,6 +21,7 @@ from medialab_contracts.constants import (
     API_PREFIX,
     HEALTH_PATH,
     MEDIA_TYPE_SUBDIRS,
+    PERSON_HEADER,
     STAGING_SUBDIR,
 )
 from medialab_contracts.credentials import (
@@ -51,6 +52,29 @@ from medialab_contracts.downloads import (
     ReleaseQuality,
 )
 from medialab_contracts.errors import CommonErrorCode, ErrorResponse
+from medialab_contracts.household import (
+    ACCOUNT_ID_PATTERN,
+    ACCOUNT_NAME_MAX_LENGTH,
+    DISCORD_CALLER_PREFIX,
+    EMERGENCY_CALLER,
+    PASSWORD_MAX_LENGTH,
+    PERSON_NAME_MAX_LENGTH,
+    PICTURE_MAX_BYTES,
+    AddedBy,
+    ApproveRequest,
+    Caller,
+    CancelResult,
+    HouseholdPerson,
+    HouseholdResponse,
+    JellyfinAccount,
+    JellyfinAccountsResponse,
+    PersonName,
+    PersonState,
+    PersonUpdate,
+    Role,
+    SignInRequest,
+    SignInResult,
+)
 from medialab_contracts.library import (
     LIBRARY_ITEM_ID_PATTERN,
     LIBRARY_PLANS_MAX,
@@ -203,6 +227,28 @@ from medialab_contracts.watchlist import (
 )
 
 __all__ = [
+    "PERSON_HEADER",
+    "ACCOUNT_ID_PATTERN",
+    "ACCOUNT_NAME_MAX_LENGTH",
+    "DISCORD_CALLER_PREFIX",
+    "EMERGENCY_CALLER",
+    "PASSWORD_MAX_LENGTH",
+    "PERSON_NAME_MAX_LENGTH",
+    "PICTURE_MAX_BYTES",
+    "AddedBy",
+    "ApproveRequest",
+    "Caller",
+    "CancelResult",
+    "HouseholdPerson",
+    "HouseholdResponse",
+    "JellyfinAccount",
+    "JellyfinAccountsResponse",
+    "PersonName",
+    "PersonState",
+    "PersonUpdate",
+    "Role",
+    "SignInRequest",
+    "SignInResult",
     "AttentionCause",
     "AttentionItem",
     "AttentionKind",

@@ -6,6 +6,7 @@ from enum import Enum
 
 from pydantic import BaseModel, field_validator, model_validator
 
+from medialab_contracts.household import AddedBy
 from medialab_contracts.media import MediaType
 from medialab_contracts.numbering import NumberingMode
 
@@ -209,6 +210,10 @@ class WatchlistItem(BaseModel):
     """Set for a followed show."""
     movie: MovieFollowState | None = None
     """Set for a followed movie."""
+    added_by: AddedBy | None = None
+    """``None`` for what was there before people had names."""
+    waits_for_admin: bool = False
+    """The rest is over a limit."""
 
 
 class WatchlistResponse(BaseModel):
