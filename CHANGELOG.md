@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.14.0] - 2026-12-30
+
 ### Added
 
 - `LibraryTitle` carries genres, people, rating, length, whether a show is over and whether it was watched, filled on request (MickMarch/medialab#256).
