@@ -77,9 +77,9 @@ class ComingUpCard(BaseModel):
     """``None`` for a title that is not on the list."""
     in_cinemas: bool = False
     parts: list[ComingUpPart] = []
-    """In episode order. Empty while a copy is looked for."""
-    problems: int = 0
-    """How many items of ``attention`` are about this title."""
+    """In episode order. Empty while the first copy is looked for."""
+    looking_for: int = 0
+    """How many more are wanted now, with no good copy found yet; 1 for a movie."""
     next_release: UpcomingRelease | None = None
 
 
@@ -93,5 +93,5 @@ class ComingUpResponse(BaseModel):
     ready: list[ComingUpCard] = []
     """What arrived in the last days, newest first."""
     out_now: list[FollowedTitle] = []
-    """Movies that are out at home and were on the list for news only."""
+    """Movies that are out at home and that no copy is looked for."""
     not_out: UpcomingResponse
