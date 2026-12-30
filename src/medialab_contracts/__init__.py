@@ -44,6 +44,7 @@ from medialab_contracts.downloads import (
 from medialab_contracts.errors import CommonErrorCode, ErrorResponse
 from medialab_contracts.library import (
     LIBRARY_ITEM_ID_PATTERN,
+    LIBRARY_PLANS_MAX,
     Leftover,
     LeftoverKind,
     LeftoversRemoveRequest,
@@ -56,6 +57,8 @@ from medialab_contracts.library import (
     LibraryFilesResponse,
     LibraryItemId,
     LibraryListingResponse,
+    LibraryPlansRequest,
+    LibraryPlansResponse,
     LibrarySelection,
     LibraryTitle,
     LibraryTitlesResponse,
@@ -84,6 +87,13 @@ from medialab_contracts.notices import (
     NoticeWarning,
     PendingNotice,
     PendingNoticesResponse,
+)
+from medialab_contracts.notifications import (
+    Notification,
+    NotificationCountResponse,
+    NotificationKind,
+    NotificationsResponse,
+    NotificationsSeenRequest,
 )
 from medialab_contracts.numbering import (
     EpisodeGroupInfo,
@@ -223,6 +233,14 @@ __all__ = [
     "LibraryFilesResponse",
     "LibraryItemId",
     "LibraryListingResponse",
+    "LibraryPlansRequest",
+    "LibraryPlansResponse",
+    "LIBRARY_PLANS_MAX",
+    "Notification",
+    "NotificationCountResponse",
+    "NotificationKind",
+    "NotificationsResponse",
+    "NotificationsSeenRequest",
     "LibrarySelection",
     "LibraryTitle",
     "LibraryTitlesResponse",
