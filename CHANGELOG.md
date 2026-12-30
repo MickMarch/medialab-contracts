@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.16.0] - 2026-12-30
+
 ### Added
 
 - `ComingUpResponse` with its cards, their parts and what needs attention, for the Coming Up page (MickMarch/medialab#261).
