@@ -33,6 +33,18 @@ class LibraryTitle(BaseModel):
     added_at: datetime | None = None
     has_poster: bool = False
     episode_count: int | None = None
+    # The rest is filled only when asked for with ``details=true``.
+    genres: list[str] = []
+    people: list[str] = []
+    """Actors, directors and creators, as Jellyfin names them."""
+    rating: float | None = None
+    """TMDB's, from 0 to 10."""
+    runtime_minutes: int | None = None
+    """Of a movie."""
+    is_ended: bool | None = None
+    """Whether a show is over; None when unknown, and for a movie."""
+    is_watched: bool | None = None
+    """By anyone; a show when one person saw all of it."""
 
 
 class LibraryTitlesResponse(BaseModel):
@@ -95,6 +107,21 @@ class LibraryDeletionPlan(LibrarySelection):
     """The show is on Auto-download."""
     refused: str | None = None
     fingerprint: str = ""
+
+
+LIBRARY_PLANS_MAX = 50
+"""How many titles can be planned, and so deleted, together."""
+
+
+class LibraryPlansRequest(BaseModel):
+    """Whole titles, to be deleted together."""
+
+    item_ids: list[LibraryItemId] = Field(min_length=1, max_length=LIBRARY_PLANS_MAX)
+
+
+class LibraryPlansResponse(BaseModel):
+    plans: list[LibraryDeletionPlan]
+    """In the order asked. One that cannot be deleted says why in ``refused``."""
 
 
 class LibraryDeleteResult(BaseModel):

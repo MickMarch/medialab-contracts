@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `LibraryTitle` carries genres, people, rating, length, whether a show is over and whether it was watched, filled on request (MickMarch/medialab#256).
+- `LibraryPlansRequest` and `LibraryPlansResponse`, to delete several titles together (MickMarch/medialab#255).
+- `Notification` and its requests, for the notification centre (MickMarch/medialab#258).
+
 ## [2.13.0] - 2026-12-25
 
 ### Added
