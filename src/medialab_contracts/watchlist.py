@@ -10,6 +10,8 @@ from medialab_contracts.media import MediaType
 from medialab_contracts.numbering import NumberingMode
 
 DEFAULT_FOLLOW_RESOLUTION = "1080p"
+FIRST_SEASON = 1
+"""Season 0 holds the specials."""
 PICK_RESOLUTIONS: tuple[str, ...] = ("4K", DEFAULT_FOLLOW_RESOLUTION, "720p")
 """Resolutions an automatic pick can target, best first."""
 
@@ -38,15 +40,28 @@ class FollowStartMode(str, Enum):
     """A season and episode onward, inclusive."""
     BEGINNING = "beginning"
     """Season 1 episode 1 onward."""
+    SEASONS = "seasons"
+    """The named seasons, whole."""
 
 
 class FollowStart(BaseModel):
     mode: FollowStartMode
     season: int | None = None
     episode: int | None = None
+    seasons: list[int] = []
+    """The chosen seasons of a ``seasons`` start, in order; empty for any other."""
+
+    @field_validator("seasons")
+    @classmethod
+    def _in_order(cls, seasons: list[int]) -> list[int]:
+        if any(season < FIRST_SEASON for season in seasons):
+            raise ValueError("Specials are never chosen; seasons count from 1.")
+        return sorted(set(seasons))
 
     @model_validator(mode="after")
     def _validate_scope(self) -> "FollowStart":
+        if (self.mode is FollowStartMode.SEASONS) != bool(self.seasons):
+            raise ValueError("A 'seasons' start names its seasons, and no other start does.")
         if self.mode is FollowStartMode.FROM:
             if self.season is None or self.episode is None:
                 raise ValueError("A 'from' start needs both season and episode.")
@@ -59,12 +74,21 @@ class FollowOptions(BaseModel):
     """What a follow picks: resolution, episode numbering and audio preference."""
 
     start: FollowStart
+    new_episodes: bool = True
+    """Whether episodes that air from now on are added too. Without them the follow
+    ends by itself once everything chosen is there."""
     resolution: str = DEFAULT_FOLLOW_RESOLUTION
     numbering: NumberingMode = NumberingMode.AUTO
     episode_group_id: str | None = None
     """The TMDB episode group; set exactly when ``numbering`` is ``group``."""
     prefer_multi_audio: bool = False
     """Rank dual or multi audio releases first; a preference, never a filter."""
+
+    @model_validator(mode="after")
+    def _wants_something(self) -> "FollowOptions":
+        if self.start.mode is FollowStartMode.NEW_ONLY and not self.new_episodes:
+            raise ValueError("A 'new_only' start without new episodes wants nothing.")
+        return self
 
     @model_validator(mode="after")
     def _validate_group(self) -> "FollowOptions":
