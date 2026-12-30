@@ -39,11 +39,25 @@ class PersonState(str, Enum):
     APPROVED = "approved"
 
 
+class AccessCode(str, Enum):
+    """Why the gateway refuses a person. Each is the ``code`` of an error."""
+
+    SIGNED_OUT = "SIGNED_OUT"
+    """Not signed in anymore: removed, disabled in Jellyfin, or never let in."""
+    ADMIN_ONLY = "ADMIN_ONLY"
+    NOT_YOURS = "NOT_YOURS"
+    """Somebody else added the title."""
+    SIGN_IN_REFUSED = "SIGN_IN_REFUSED"
+    """Wrong name, wrong password or a disabled account: never says which."""
+    TOO_MANY_TRIES = "TOO_MANY_TRIES"
+
+
 class AddedBy(BaseModel):
     """Who added a title or a download."""
 
     id: str
     name: str
+    picture_tag: str | None = None
 
 
 class HouseholdPerson(BaseModel):

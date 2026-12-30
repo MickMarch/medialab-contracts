@@ -26,6 +26,24 @@ class AttentionKind(str, Enum):
     """More than a general user may add; an admin decides about the rest."""
 
 
+class LimitReason(str, Enum):
+    """Which limit of a general user the next download would pass."""
+
+    SIZE = "size"
+    """What one request may take."""
+    DISK = "disk"
+    """What stays free on the disk."""
+
+
+class OverLimitDecision(BaseModel):
+    """What an admin decides about a download over a limit: the rest of a title,
+    or the season or episode that was asked for by itself."""
+
+    season: int | None = None
+    episode: int | None = None
+    is_allowed: bool
+
+
 class AttentionCause(str, Enum):
     """Why a download is stuck."""
 
@@ -50,6 +68,8 @@ class AttentionItem(BaseModel):
     cause: AttentionCause | None = None
     """Set for a stuck download."""
     added_by: AddedBy | None = None
+    limit: LimitReason | None = None
+    """Set for a download over a limit."""
     size_bytes: int | None = None
     """How large the download over the limit is."""
 
