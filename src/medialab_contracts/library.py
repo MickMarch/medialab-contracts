@@ -121,7 +121,8 @@ class LibraryPlansRequest(BaseModel):
 
 class LibraryPlansResponse(BaseModel):
     plans: list[LibraryDeletionPlan]
-    """In the order asked. One that cannot be deleted says why in ``refused``."""
+    """By ``item_id``: a title Jellyfin no longer has is left out. One that cannot
+    be deleted says why in ``refused``."""
 
 
 class LibraryDeleteResult(BaseModel):
