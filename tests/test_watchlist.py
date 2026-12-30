@@ -50,6 +50,33 @@ class TestFollowStart:
             FollowStart(mode=mode, season=1, episode=1)
 
 
+class TestChosenSeasons:
+    def test_they_are_put_in_order_once(self) -> None:
+        start = FollowStart(mode=FollowStartMode.SEASONS, seasons=[3, 1, 3])
+        assert start.seasons == [1, 3]
+
+    @pytest.mark.parametrize(
+        "start",
+        [
+            {"mode": "seasons"},
+            {"mode": "seasons", "seasons": [0]},
+            {"mode": "beginning", "seasons": [1]},
+        ],
+    )
+    def test_only_that_start_names_seasons_and_never_specials(self, start: dict) -> None:
+        with pytest.raises(ValidationError):
+            FollowStart.model_validate(start)
+
+    def test_new_episodes_come_along_unless_left_out(self) -> None:
+        start = FollowStart(mode=FollowStartMode.BEGINNING)
+        assert FollowRequest(start=start).new_episodes
+        assert not FollowRequest(start=start, new_episodes=False).new_episodes
+
+    def test_a_follow_that_wants_nothing_is_refused(self) -> None:
+        with pytest.raises(ValidationError):
+            FollowRequest(start=FollowStart(mode=FollowStartMode.NEW_ONLY), new_episodes=False)
+
+
 class TestFollowRequest:
     def test_defaults_resolution(self) -> None:
         request = FollowRequest(start=FollowStart(mode="new_only"))
