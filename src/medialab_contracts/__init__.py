@@ -7,6 +7,15 @@ from medialab_contracts.bot_people import (
     BotPersonSeenRequest,
     BotPersonState,
 )
+from medialab_contracts.coming_up import (
+    AttentionCause,
+    AttentionItem,
+    AttentionKind,
+    ComingUpCard,
+    ComingUpPart,
+    ComingUpResponse,
+    PartState,
+)
 from medialab_contracts.constants import (
     API_KEY_HEADER,
     API_PREFIX,
@@ -194,6 +203,13 @@ from medialab_contracts.watchlist import (
 )
 
 __all__ = [
+    "AttentionCause",
+    "AttentionItem",
+    "AttentionKind",
+    "ComingUpCard",
+    "ComingUpPart",
+    "ComingUpResponse",
+    "PartState",
     "EndedTitle",
     "FollowedTitle",
     "FollowLevel",
