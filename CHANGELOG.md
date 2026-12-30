@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.15.0] - 2026-12-30
+
 ### Added
 
 - `FollowStartMode.SEASONS` with `FollowStart.seasons`, to add only some seasons of a show, and `FollowOptions.new_episodes`, which says whether later episodes are added too (MickMarch/medialab#260).
