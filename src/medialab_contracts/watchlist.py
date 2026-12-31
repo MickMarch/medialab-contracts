@@ -280,6 +280,8 @@ class FollowedTitle(BaseModel):
     level: FollowLevel = FollowLevel.DOWNLOAD
     in_cinemas: bool = False
     """A movie out in cinemas and not yet at home."""
+    country: str | None = None
+    """Set for a show that shares its name with another: "UK"."""
 
 
 class UpcomingRelease(FollowedTitle):

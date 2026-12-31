@@ -39,6 +39,8 @@ class DiscoverItem(BaseModel):
     follow_level: FollowLevel | None = None
     """Set when the title is followed."""
     in_library: bool = False
+    country: str | None = None
+    """Set for a show that shares its name with another: "UK"."""
 
 
 class DiscoverResponse(BaseModel):

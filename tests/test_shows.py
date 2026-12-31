@@ -5,13 +5,20 @@ from datetime import date
 from medialab_contracts import (
     STILL_SIZE,
     TMDB_IMAGE_BASE_URL,
+    AttentionItem,
+    ComingUpCard,
+    DiscoverItem,
     Episode,
     EpisodeKey,
     EpisodeState,
+    FollowedTitle,
     LibraryEpisodesResponse,
     Season,
     SeriesEpisodesResponse,
     ShowBrowseResponse,
+    ShowOrigin,
+    Suggestion,
+    TitleDetail,
     still_url,
 )
 
@@ -85,3 +92,9 @@ class TestStillUrl:
 
     def test_no_path_gives_none(self) -> None:
         assert still_url(None) is None
+
+
+def test_a_country_is_only_there_when_it_is_sent() -> None:
+    models = (AttentionItem, ComingUpCard, DiscoverItem, FollowedTitle, ShowOrigin)
+    for model in (*models, Suggestion, TitleDetail):
+        assert model.model_fields["country"].default is None

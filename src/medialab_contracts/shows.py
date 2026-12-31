@@ -59,6 +59,8 @@ class ShowOrigin(BaseModel):
     """ISO 639-1 code, empty when it is not known."""
     shares_name: bool = False
     """Another show has the same name, apart from a country at its end."""
+    country: str | None = None
+    """What to write beside the name; only for a shared one that does not say it itself."""
 
 
 class EpisodeKey(BaseModel):

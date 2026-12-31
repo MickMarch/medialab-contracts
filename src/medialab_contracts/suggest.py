@@ -28,6 +28,8 @@ class Suggestion(BaseModel):
     year: str | None = None
     image_path: str | None = None
     """TMDB path of the poster, or of the photo of a person."""
+    country: str | None = None
+    """Set for a show that shares its name with another: "UK"."""
 
 
 class SuggestionsResponse(BaseModel):

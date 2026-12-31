@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `country` on results, suggestions, titles and Coming Up entries, for a show that shares its name with another (MickMarch/medialab#274).
+
 ## [2.19.0] - 2026-12-31
 
 ### Added
