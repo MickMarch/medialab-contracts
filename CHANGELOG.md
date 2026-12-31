@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `AttentionResponse`, `AttentionAction`, `AttentionResult` and `attention_label`: one list of what needs somebody, with its text and what can be done about each item. New kinds for a title somebody is done with and for a new person (MickMarch/medialab#263).
+- `PendingNotice.show_attention`, for a message that leads to that list (MickMarch/medialab#263).
+
+### Changed
+
+- `AttentionItem.media_type` and `tmdb_id` can be left out, and `ComingUpResponse.people_waiting` is not filled anymore: new people are items (MickMarch/medialab#263).
+
 ## [2.17.0] - 2026-12-30
 
 ### Added
