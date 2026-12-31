@@ -49,6 +49,18 @@ class SeriesEpisodesResponse(BaseModel):
     status: str = ""
 
 
+class ShowOrigin(BaseModel):
+    """What tells a show from others with the same name."""
+
+    tmdb_id: int
+    countries: list[str] = []
+    """ISO 3166-1 codes."""
+    original_language: str = ""
+    """ISO 639-1 code, empty when it is not known."""
+    shares_name: bool = False
+    """Another show has the same name, apart from a country at its end."""
+
+
 class EpisodeKey(BaseModel):
     season: int
     episode: int

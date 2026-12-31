@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `ShowOrigin`: the countries and original language of a show, and whether another show has the same name (MickMarch/medialab#274).
+- `AttentionCause.MAY_BE_WRONG`, `AttentionAction.RIGHT_SHOW` and `AttentionAction.WRONG_SHOW`, for a download that may be for another show (MickMarch/medialab#274).
+
 ## [2.18.0] - 2026-12-31
 
 ### Added

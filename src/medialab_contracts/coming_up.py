@@ -54,6 +54,10 @@ class AttentionAction(str, Enum):
     APPROVE = "approve"
     APPROVE_ADMIN = "approve_admin"
     REFUSE = "refuse"
+    RIGHT_SHOW = "right_show"
+    """What was held after the download goes into the library after all."""
+    WRONG_SHOW = "wrong_show"
+    """It is deleted and never picked again, and another copy is looked for."""
 
 
 ATTENTION_CHOICES = frozenset({AttentionAction.CHOOSE_VERSION, AttentionAction.DELETE})
@@ -78,6 +82,8 @@ _ATTENTION_LABELS = {
     AttentionAction.APPROVE: "Approve",
     AttentionAction.APPROVE_ADMIN: "Approve as admin",
     AttentionAction.REFUSE: "Refuse",
+    AttentionAction.RIGHT_SHOW: "It's the right one",
+    AttentionAction.WRONG_SHOW: "Wrong show",
 }
 
 
@@ -114,6 +120,8 @@ class AttentionCause(str, Enum):
     DOWNLOAD_ERROR = "DOWNLOAD_ERROR"
     RENAME = "RENAME"
     SCAN = "SCAN"
+    MAY_BE_WRONG = "MAY_BE_WRONG"
+    """It was downloaded, but its sound or length does not fit the show."""
     OTHER = "OTHER"
 
 
