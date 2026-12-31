@@ -31,7 +31,9 @@ def test_a_new_person_is_a_general_user():
     assert ApproveRequest().role is Role.GENERAL
 
 
-@pytest.mark.parametrize("name", ["", "   ", "x" * (PERSON_NAME_MAX_LENGTH + 1)])
+@pytest.mark.parametrize(
+    "name", ["", "   ", "Al\nex", "Al\u2028ex", "x" * (PERSON_NAME_MAX_LENGTH + 1)]
+)
 def test_a_name_that_cannot_be_shown_is_refused(name):
     with pytest.raises(ValidationError):
         PersonUpdate(name=name)

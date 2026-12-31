@@ -24,7 +24,14 @@ DISCORD_CALLER_PREFIX = "discord:"
 """``PERSON_HEADER`` of someone who writes to the bot, before their Discord id."""
 
 PersonName = Annotated[
-    str, StringConstraints(strip_whitespace=True, min_length=1, max_length=PERSON_NAME_MAX_LENGTH)
+    str,
+    StringConstraints(
+        strip_whitespace=True,
+        min_length=1,
+        max_length=PERSON_NAME_MAX_LENGTH,
+        # One line: a name appears within messages to others.
+        pattern=r"^[^\p{Cc}\p{Zl}\p{Zp}]*$",
+    ),
 ]
 
 
