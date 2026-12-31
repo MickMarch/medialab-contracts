@@ -66,3 +66,10 @@ class TestContentPath:
         assert TransferInfo.model_validate(info.model_dump()).content_path.endswith(
             "Movie.2021.1080p"
         )
+
+
+def test_a_transfer_of_an_older_downloader_says_nothing_about_sharers() -> None:
+    old = {"name": "a", "size": 1, "progress": 0.0, "hash": "b", "state": "metaDL"}
+    speeds = {"download_speed": 0, "upload_speed": 0, "eta_seconds": 0, "save_path": "/x"}
+    info = TransferInfo(**old, **speeds)
+    assert (info.seeders, info.availability, info.idle_seconds) == (None, None, None)

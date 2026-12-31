@@ -22,6 +22,13 @@ class TransferInfo(BaseModel):
     """Absolute host path of the torrent's root file or folder, as qBittorrent
     reports it. Its basename is the on-disk name the orchestrator renames from;
     the display ``name`` is not reliable for that. Empty when unknown."""
+    seeders: int | None = None
+    """How many have a whole copy, as the trackers or the connected people say."""
+    availability: float | None = None
+    """Copies that the connected people and this download have between them; below 1
+    a part is missing."""
+    idle_seconds: int | None = None
+    """How long ago data last came or went, or it was added."""
 
 
 class TransferHashInfo(BaseModel):
