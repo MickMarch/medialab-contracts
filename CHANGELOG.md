@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.18.0] - 2026-12-31
+
 ### Added
 
 - `AttentionResponse`, `AttentionAction`, `AttentionResult` and `attention_label`: one list of what needs somebody, with its text and what can be done about each item. New kinds for a title somebody is done with and for a new person (MickMarch/medialab#263).
