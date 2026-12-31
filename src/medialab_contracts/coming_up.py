@@ -24,6 +24,68 @@ class AttentionKind(str, Enum):
     """The copy of a movie on the list failed or was deleted, and none is looked for."""
     OVER_LIMIT = "over_limit"
     """More than a general user may add; an admin decides about the rest."""
+    DONE_WITH = "done_with"
+    """Somebody is done with a title in the library."""
+    NEW_PERSON = "new_person"
+    """Somebody signed in and waits to be let in."""
+
+
+class AttentionAction(str, Enum):
+    """What can be done about an item. Posted to ``/attention/{id}/{action}``,
+    except those in ``ATTENTION_CHOICES``."""
+
+    TRY_ANOTHER = "try_another"
+    """The best copy that did not fail before takes the place of this one."""
+    TRY_AGAIN = "try_again"
+    CHOOSE_VERSION = "choose_version"
+    GIVE_UP = "give_up"
+    ASK_ADMIN = "ask_admin"
+    ADD_REST = "add_rest"
+    LEAVE = "leave"
+    ALLOW = "allow"
+    """As ``ADD_REST``, while nothing of it was added yet."""
+    DECLINE = "decline"
+    SEARCH_LONGER = "search_longer"
+    FEWER_SEEDERS = "fewer_seeders"
+    SEARCH_AGAIN = "search_again"
+    BY_EPISODE = "by_episode"
+    DELETE = "delete"
+    KEEP = "keep"
+    APPROVE = "approve"
+    APPROVE_ADMIN = "approve_admin"
+    REFUSE = "refuse"
+
+
+ATTENTION_CHOICES = frozenset({AttentionAction.CHOOSE_VERSION, AttentionAction.DELETE})
+"""These first show something to choose from or to confirm, with the addresses that
+are there for it, and the item goes once that is done."""
+
+_ATTENTION_LABELS = {
+    AttentionAction.TRY_ANOTHER: "Try another copy",
+    AttentionAction.TRY_AGAIN: "Try again",
+    AttentionAction.CHOOSE_VERSION: "Choose a version",
+    AttentionAction.GIVE_UP: "Give up",
+    AttentionAction.ADD_REST: "Add the rest",
+    AttentionAction.LEAVE: "Leave it at this",
+    AttentionAction.ALLOW: "Add it",
+    AttentionAction.DECLINE: "Do not add it",
+    AttentionAction.SEARCH_LONGER: "Search longer",
+    AttentionAction.FEWER_SEEDERS: "Accept fewer seeders",
+    AttentionAction.SEARCH_AGAIN: "Search again",
+    AttentionAction.BY_EPISODE: "Episode by episode",
+    AttentionAction.DELETE: "Delete",
+    AttentionAction.KEEP: "Keep",
+    AttentionAction.APPROVE: "Approve",
+    AttentionAction.APPROVE_ADMIN: "Approve as admin",
+    AttentionAction.REFUSE: "Refuse",
+}
+
+
+def attention_label(action: AttentionAction, admin: str | None = None) -> str:
+    """The text of its button. ``admin`` is who to ask, when there is only one."""
+    if action is AttentionAction.ASK_ADMIN:
+        return f"Ask {admin or 'an admin'}"
+    return _ATTENTION_LABELS[action]
 
 
 class LimitReason(str, Enum):
@@ -56,10 +118,20 @@ class AttentionCause(str, Enum):
 
 
 class AttentionItem(BaseModel):
+    id: str = ""
+    """The same for as long as the matter is open."""
     kind: AttentionKind
-    media_type: MediaType
-    tmdb_id: int
+    text: str = ""
+    """What is the matter, in full, for the person who asks."""
+    actions: list[AttentionAction] = []
+    """What this person can do about it, best first. Empty while an admin is on it."""
+    admin: str | None = None
+    """The admin to ask, when there is only one."""
+    media_type: MediaType | None = None
+    """``None`` for a new person."""
+    tmdb_id: int = 0
     title: str
+    """The name of a new person."""
     year: str | None = None
     season: int | None = None
     episode: int | None = None
@@ -68,10 +140,25 @@ class AttentionItem(BaseModel):
     cause: AttentionCause | None = None
     """Set for a stuck download."""
     added_by: AddedBy | None = None
+    """Who added it, who is done with it, or the new person."""
+    item_id: str | None = None
+    """The library title that somebody is done with."""
     limit: LimitReason | None = None
     """Set for a download over a limit."""
     size_bytes: int | None = None
-    """How large the download over the limit is."""
+    """How large the download over the limit is, or the title somebody is done with."""
+
+
+class AttentionResponse(BaseModel):
+    """``GET /attention``: what this person can do something about, or waits for."""
+
+    items: list[AttentionItem]
+
+
+class AttentionResult(BaseModel):
+    """What came of an action, in words."""
+
+    text: str
 
 
 class PartState(str, Enum):
@@ -119,9 +206,9 @@ class ComingUpResponse(BaseModel):
     ``downloading`` on; what needs attention is listed besides."""
 
     attention: list[AttentionItem] = []
-    """Empty for a general user."""
+    """For a general user only their own downloads."""
     people_waiting: list[HouseholdPerson] = []
-    """New people, for an admin."""
+    """Not filled anymore: new people are in ``attention``."""
     downloading: list[ComingUpCard] = []
     waiting: list[ComingUpCard] = []
     ready: list[ComingUpCard] = []

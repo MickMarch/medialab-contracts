@@ -1,12 +1,17 @@
 import medialab_contracts
 from medialab_contracts import (
+    ATTENTION_CHOICES,
+    AttentionAction,
+    AttentionItem,
     AttentionKind,
+    AttentionResponse,
     ComingUpCard,
     ComingUpPart,
     ComingUpResponse,
     MediaType,
     PartState,
     UpcomingResponse,
+    attention_label,
 )
 
 NOTHING = UpcomingResponse(releases=[], undated=[])
@@ -27,3 +32,29 @@ def test_a_card_survives_the_wire() -> None:
 def test_the_new_names_are_exported() -> None:
     assert {"AttentionItem", "AttentionKind", "ComingUpResponse"} <= set(medialab_contracts.__all__)
     assert AttentionKind("stuck_download") is AttentionKind.STUCK_DOWNLOAD
+
+
+def test_every_action_has_a_label() -> None:
+    labels = [attention_label(action) for action in AttentionAction]
+    assert all(labels) and len(set(labels)) == len(labels)
+
+
+def test_the_only_admin_is_asked_by_name() -> None:
+    assert attention_label(AttentionAction.ASK_ADMIN, "Sam") == "Ask Sam"
+    assert attention_label(AttentionAction.ASK_ADMIN) == "Ask an admin"
+
+
+def test_an_item_survives_the_wire() -> None:
+    item = AttentionItem(
+        id="person-1",
+        kind=AttentionKind.NEW_PERSON,
+        text='"alex" wants to use medialab.',
+        actions=[AttentionAction.APPROVE],
+        title="alex",
+    )
+    page = AttentionResponse(items=[item])
+    assert AttentionResponse.model_validate_json(page.model_dump_json()) == page
+
+
+def test_choices_are_actions_that_ask_something_first() -> None:
+    assert {AttentionAction.CHOOSE_VERSION, AttentionAction.DELETE} == ATTENTION_CHOICES
