@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.21.0] - 2026-12-31
+
 ### Added
 
 - `seeders`, `availability` and `idle_seconds` on `TransferInfo` (MickMarch/medialab#280).
