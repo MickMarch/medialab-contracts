@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.17.0] - 2026-12-30
+
 ### Added
 
 - Household people: roles, signing in with a Jellyfin account, who added a title or download, and `PERSON_HEADER`, which says who a call is for (MickMarch/medialab#262).
