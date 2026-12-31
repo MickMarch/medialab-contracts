@@ -13,6 +13,7 @@ from medialab_contracts import (
     EpisodeState,
     FollowedTitle,
     LibraryEpisodesResponse,
+    PersonCredit,
     Season,
     SeriesEpisodesResponse,
     ShowBrowseResponse,
@@ -96,5 +97,5 @@ class TestStillUrl:
 
 def test_a_country_is_only_there_when_it_is_sent() -> None:
     models = (AttentionItem, ComingUpCard, DiscoverItem, FollowedTitle, ShowOrigin)
-    for model in (*models, Suggestion, TitleDetail):
+    for model in (*models, PersonCredit, Suggestion, TitleDetail):
         assert model.model_fields["country"].default is None
