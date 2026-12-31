@@ -59,3 +59,5 @@ class BestDownloadResult(BaseModel):
     not_out_yet: bool = False
     """A movie before its home release: nothing was looked for, since whatever is
     found by then is a cinema recording or a fake."""
+    waits_for_admin: bool = False
+    """Over a limit for a general user, so an admin was asked."""

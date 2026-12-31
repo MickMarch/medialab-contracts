@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Household people: roles, signing in with a Jellyfin account, who added a title or download, and `PERSON_HEADER`, which says who a call is for (MickMarch/medialab#262).
+- `AccessCode`, why a call for a person was refused (MickMarch/medialab#262).
+- `AttentionKind.OVER_LIMIT` with `LimitReason` and `OverLimitDecision`, `CancelResult`, and on Coming Up the people who wait to be let in (MickMarch/medialab#262).
+
 ## [2.16.0] - 2026-12-30
 
 ### Added

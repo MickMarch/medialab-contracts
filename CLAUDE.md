@@ -53,6 +53,7 @@ src/medialab_contracts/
 ├── numbering.py  NumberingMode, EpisodeNumber, ShowNumbering (TMDB -> release-season and
 │                 absolute numbers), EpisodeGroupInfo, EpisodeGroupsResponse
 ├── coming_up.py  ComingUpResponse, ComingUpCard, ComingUpPart, AttentionItem
+├── household.py  HouseholdPerson, Role, SignInRequest, AddedBy, Caller, JellyfinAccount
 ├── people.py     TitleDetail, CastMember, CrewMember, PersonDetail, PersonCredit, PersonCreditsPage,
 │                 PersonHit, PeopleSearchResponse, CreditSort, CreditKind, PEOPLE_PAGE_SIZES, ImageSize
 └── watchlist.py  WatchlistKind, FollowStart, WatchlistItem, WatchlistAddRequest, FollowOptions, FollowRequest,
