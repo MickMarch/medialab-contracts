@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - `AttentionItem.media_type` and `tmdb_id` can be left out, and `ComingUpResponse.people_waiting` is not filled anymore: new people are items (MickMarch/medialab#263).
+- `PersonName` is one line without control characters (MickMarch/medialab#263).
 
 ## [2.17.0] - 2026-12-30
 
