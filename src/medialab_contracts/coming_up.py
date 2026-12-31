@@ -58,6 +58,8 @@ class AttentionAction(str, Enum):
     """What was held after the download goes into the library after all."""
     WRONG_SHOW = "wrong_show"
     """It is deleted and never picked again, and another copy is looked for."""
+    KEEP_WAITING = "keep_waiting"
+    """A download that nobody shares goes on, and is asked about again later."""
 
 
 ATTENTION_CHOICES = frozenset({AttentionAction.CHOOSE_VERSION, AttentionAction.DELETE})
@@ -84,6 +86,7 @@ _ATTENTION_LABELS = {
     AttentionAction.REFUSE: "Refuse",
     AttentionAction.RIGHT_SHOW: "It's the right one",
     AttentionAction.WRONG_SHOW: "Wrong show",
+    AttentionAction.KEEP_WAITING: "Keep waiting",
 }
 
 
@@ -122,6 +125,8 @@ class AttentionCause(str, Enum):
     SCAN = "SCAN"
     MAY_BE_WRONG = "MAY_BE_WRONG"
     """It was downloaded, but its sound or length does not fit the show."""
+    NOBODY_SHARES = "NOBODY_SHARES"
+    """Nobody has the parts of it that are missing."""
     OTHER = "OTHER"
 
 
