@@ -182,6 +182,7 @@ from medialab_contracts.shows import (
     Season,
     SeriesEpisodesResponse,
     ShowBrowseResponse,
+    ShowOrigin,
     still_url,
 )
 from medialab_contracts.suggest import (
@@ -411,6 +412,7 @@ __all__ = [
     "SettingsResponse",
     "ShowBrowseResponse",
     "ShowNumbering",
+    "ShowOrigin",
     "SubmissionState",
     "SuiteSettingsResponse",
     "TMDB_IMAGE_BASE_URL",
