@@ -97,6 +97,8 @@ class TitleDetail(BaseModel):
     follow_level: FollowLevel | None = None
     """Set when the title is followed."""
     in_library: bool = False
+    country: str | None = None
+    """Set for a show that shares its name with another: "UK"."""
 
 
 class PersonCredit(BaseModel):
@@ -118,6 +120,8 @@ class PersonCredit(BaseModel):
     follow_level: FollowLevel | None = None
     """Set when the title is followed."""
     in_library: bool = False
+    country: str | None = None
+    """Set for a show that shares its name with another: "UK"."""
 
 
 class PersonSummary(BaseModel):

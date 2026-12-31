@@ -155,6 +155,8 @@ class AttentionItem(BaseModel):
     """Set for a download over a limit."""
     size_bytes: int | None = None
     """How large the download over the limit is, or the title somebody is done with."""
+    country: str | None = None
+    """Set for a show that shares its name with another: "UK"."""
 
 
 class AttentionResponse(BaseModel):
@@ -207,6 +209,8 @@ class ComingUpCard(BaseModel):
     """Something of it needs attention."""
     waits_for_admin: bool = False
     """The rest is over a limit."""
+    country: str | None = None
+    """Set for a show that shares its name with another: "UK"."""
 
 
 class ComingUpResponse(BaseModel):
