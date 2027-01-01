@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `QuickAddResult`: what adding with one tap answers (MickMarch/medialab#298).
+- `EpisodeState.is_asked`: added by itself and still looked for (MickMarch/medialab#298).
 - `Notification.parts` with `NotificationPart`, and `PendingNotice.replaces`: the episodes of a season in one notification (MickMarch/medialab#299).
 
 ## [2.23.0] - 2027-01-01
