@@ -132,6 +132,40 @@ class AttentionCause(str, Enum):
     OTHER = "OTHER"
 
 
+class StuckReason(str, Enum):
+    """What the episodes of a title that need somebody have in common."""
+
+    NOBODY_SHARES = "nobody_shares"
+    STOPPED_PARTWAY = "stopped_partway"
+    """Part of it arrived, and nobody shares the rest."""
+    GONE = "gone"
+    DOWNLOAD_ERROR = "download_error"
+    NOT_STARTED = "not_started"
+    NOT_PLACED = "not_placed"
+    """Downloaded, but not in the library."""
+    NOT_SCANNED = "not_scanned"
+    """In the library, but Jellyfin did not hear about it."""
+    MAY_BE_WRONG = "may_be_wrong"
+    OVER_LIMIT = "over_limit"
+    MOVIE_STOPPED = "movie_stopped"
+    OTHER = "other"
+
+
+STUCK_LABELS = {
+    StuckReason.NOBODY_SHARES: "Nobody shares these",
+    StuckReason.STOPPED_PARTWAY: "Stopped partway, the last sharer left",
+    StuckReason.GONE: "The download is gone",
+    StuckReason.DOWNLOAD_ERROR: "The copy stopped downloading",
+    StuckReason.NOT_STARTED: "The download did not start",
+    StuckReason.NOT_PLACED: "Downloaded, but not put in the library",
+    StuckReason.NOT_SCANNED: "In the library, but Jellyfin did not hear about it",
+    StuckReason.MAY_BE_WRONG: "May be another show",
+    StuckReason.OVER_LIMIT: "Over the limit",
+    StuckReason.MOVIE_STOPPED: "The download stopped",
+    StuckReason.OTHER: "Something went wrong",
+}
+
+
 class AttentionItem(BaseModel):
     id: str = ""
     """The same for as long as the matter is open."""
@@ -166,6 +200,8 @@ class AttentionItem(BaseModel):
     """Set for a show that shares its name with another: "UK"."""
     progress: float | None = None
     """How much of a stuck download arrived, from 0 to 1."""
+    reason: StuckReason | None = None
+    """For what keeps a title from coming."""
 
 
 class AttentionResponse(BaseModel):
@@ -178,40 +214,6 @@ class AttentionResult(BaseModel):
     """What came of an action, in words."""
 
     text: str
-
-
-class StuckReason(str, Enum):
-    """What the episodes of a title that need somebody have in common."""
-
-    NOBODY_SHARES = "nobody_shares"
-    STOPPED_PARTWAY = "stopped_partway"
-    """Part of it arrived, and nobody shares the rest."""
-    GONE = "gone"
-    DOWNLOAD_ERROR = "download_error"
-    NOT_STARTED = "not_started"
-    NOT_PLACED = "not_placed"
-    """Downloaded, but not in the library."""
-    NOT_SCANNED = "not_scanned"
-    """In the library, but Jellyfin did not hear about it."""
-    MAY_BE_WRONG = "may_be_wrong"
-    OVER_LIMIT = "over_limit"
-    MOVIE_STOPPED = "movie_stopped"
-    OTHER = "other"
-
-
-STUCK_LABELS = {
-    StuckReason.NOBODY_SHARES: "Nobody shares these",
-    StuckReason.STOPPED_PARTWAY: "Stopped partway, the last sharer left",
-    StuckReason.GONE: "The download is gone",
-    StuckReason.DOWNLOAD_ERROR: "The copy stopped downloading",
-    StuckReason.NOT_STARTED: "The download did not start",
-    StuckReason.NOT_PLACED: "Downloaded, but not put in the library",
-    StuckReason.NOT_SCANNED: "In the library, but Jellyfin did not hear about it",
-    StuckReason.MAY_BE_WRONG: "May be another show",
-    StuckReason.OVER_LIMIT: "Over the limit",
-    StuckReason.MOVIE_STOPPED: "The download stopped",
-    StuckReason.OTHER: "Something went wrong",
-}
 
 
 class StuckGroup(BaseModel):
