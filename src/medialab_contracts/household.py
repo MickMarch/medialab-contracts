@@ -144,6 +144,13 @@ class JellyfinAccountsResponse(BaseModel):
     accounts: list[JellyfinAccount]
 
 
+class QuickAddResult(BaseModel):
+    """That something was added with one tap."""
+
+    can_undo: bool = False
+    """It was not there before, so whoever asked can take it back for a minute."""
+
+
 class CancelResult(BaseModel):
     """What stopped when a title that is not ready yet was cancelled."""
 

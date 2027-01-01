@@ -82,7 +82,7 @@ class EpisodeState(Episode):
     submitted: SubmissionState | None = None
     """What a follow did with this episode, if anything."""
     is_asked: bool = False
-    """It or its season was added by itself, and is looked for."""
+    """It or its season was added by itself, and is looked for or waits for an admin."""
     wanted: bool = False
     """A follow will fetch it on its next tick."""
     release_season: int | None = None
