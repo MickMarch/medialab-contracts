@@ -68,4 +68,4 @@ def test_every_reason_has_a_label() -> None:
 
 def test_a_card_from_before_the_counts_still_reads() -> None:
     card = ComingUpCard(media_type=MediaType.SHOW, tmdb_id=1, title="Severance")
-    assert (card.asked, card.ready, card.not_found, card.groups) == (None, 0, [], [])
+    assert (card.counts.asked, card.counts.ready, card.not_found, card.groups) == (None, 0, [], [])

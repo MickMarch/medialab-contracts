@@ -222,6 +222,29 @@ class StuckGroup(BaseModel):
     """In episode order."""
 
 
+class TitleCounts(BaseModel):
+    """How a title stands, in episodes. Every episode is in one count. A download
+    of more than the known episodes counts as one, and so does a movie."""
+
+    asked: int | None = None
+    """All of the below together: what was asked for and is out. ``None`` for a
+    title that is not on the list, or was not read yet."""
+    ready: int = 0
+    """In the library, however long ago."""
+    downloading: int = 0
+    """Got data in the last hour, or is being put in the library."""
+    slow: int = 0
+    starting: int = 0
+    """Sent, and not started yet."""
+    needs_you: int = 0
+    """Stuck, and the person who looks can do something about it."""
+    with_admin: int = 0
+    """Stuck, and somebody else has to."""
+    not_found: int = 0
+    looking_for: int = 0
+    """Wanted, and not searched for yet."""
+
+
 class MissedPart(BaseModel):
     """What was searched for without finding a good copy."""
 
@@ -264,17 +287,11 @@ class ComingUpCard(BaseModel):
     in_cinemas: bool = False
     parts: list[ComingUpPart] = []
     """In episode order. Empty while the first copy is looked for."""
-    ready: int = 0
-    """How many episodes that were asked for are in the library."""
-    asked: int | None = None
-    """How many episodes were asked for and are out, as far as they are ready, on
-    their way, stuck or wanted. ``None`` while that is not known."""
+    counts: TitleCounts = TitleCounts()
     looking_for: int = 0
-    """How many more are wanted that were not searched for yet; 1 for a movie."""
+    """How many more are wanted now, with no good copy found yet; 1 for a movie."""
     not_found: list[MissedPart] = []
-    """What was searched for in vain, in episode order."""
-    stuck: int = 0
-    """How many downloads need somebody, whoever that is."""
+    """Those of them that were searched for in vain, in episode order."""
     groups: list[StuckGroup] = []
     """Those that the person who looks is told about, by reason."""
     next_release: UpcomingRelease | None = None

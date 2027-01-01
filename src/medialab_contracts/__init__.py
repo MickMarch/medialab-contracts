@@ -25,6 +25,7 @@ from medialab_contracts.coming_up import (
     PartState,
     StuckGroup,
     StuckReason,
+    TitleCounts,
     attention_label,
 )
 from medialab_contracts.constants import (
@@ -251,6 +252,7 @@ __all__ = [
     "NoCandidateResponse",
     "StuckGroup",
     "StuckReason",
+    "TitleCounts",
     "PERSON_HEADER",
     "ACCOUNT_ID_PATTERN",
     "ACCOUNT_NAME_MAX_LENGTH",
