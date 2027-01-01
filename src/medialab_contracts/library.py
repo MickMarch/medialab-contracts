@@ -49,6 +49,8 @@ class LibraryTitle(BaseModel):
 
 class LibraryTitlesResponse(BaseModel):
     titles: list[LibraryTitle]
+    outdated_since: datetime | None = None
+    """When this was read, if Jellyfin did not answer since."""
 
 
 class LibraryFile(BaseModel):

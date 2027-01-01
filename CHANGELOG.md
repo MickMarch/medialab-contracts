@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `LibraryTitlesResponse.outdated_since`: from when the list is, while Jellyfin does not answer (MickMarch/medialab#295).
+
 ## [2.22.0] - 2027-01-01
 
 ### Added
