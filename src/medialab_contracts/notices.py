@@ -59,6 +59,8 @@ class PendingNotice(BaseModel):
     """The bot's menu goes with it, as in the first message to a new person."""
     show_attention: bool = False
     """A button goes with it that shows what needs this person."""
+    replaces: str | None = None
+    """The Discord message that says less than this one; deleted once this is sent."""
 
 
 class PendingNoticesResponse(BaseModel):

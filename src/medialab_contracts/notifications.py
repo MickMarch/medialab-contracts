@@ -24,8 +24,18 @@ class NotificationKind(str, Enum):
     """A finished download."""
 
 
+class NotificationPart(BaseModel):
+    """One episode of a notification about several."""
+
+    id: int
+    episode: int
+    created_at: datetime
+    is_new: bool = False
+
+
 class Notification(BaseModel):
     id: int
+    """Of the newest part where there are several."""
     kind: NotificationKind
     media_type: MediaType
     tmdb_id: int | None = None
@@ -35,6 +45,9 @@ class Notification(BaseModel):
     created_at: datetime
     is_new: bool = False
     """Nobody has seen it on the page yet."""
+    parts: list[NotificationPart] = []
+    """The episodes of one season that came in together, newest first; empty for
+    a notification about one thing."""
 
 
 class NotificationsResponse(BaseModel):
