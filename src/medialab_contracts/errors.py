@@ -22,7 +22,7 @@ class MissReason(str, Enum):
 
     FEW_SHARERS = "few_sharers"
     """A copy in an accepted resolution has too few of them."""
-    LOWER_QUALITY = "lower_quality"
+    OTHER_QUALITY = "other_quality"
     """There are copies, all in a resolution that is not accepted."""
     FAILED_BEFORE = "failed_before"
     """The only copies are ones that did not work before."""
