@@ -1,10 +1,12 @@
 """The Coming Up page: when everything that was added can be watched, one card per
 title, and what needs somebody. See "Part 2" in ``docs/specs/household.md``."""
 
+from datetime import datetime
 from enum import Enum
 
 from pydantic import BaseModel
 
+from medialab_contracts.errors import MissReason
 from medialab_contracts.household import AddedBy, HouseholdPerson
 from medialab_contracts.media import MediaType
 from medialab_contracts.progress import JobProgress
@@ -130,6 +132,40 @@ class AttentionCause(str, Enum):
     OTHER = "OTHER"
 
 
+class StuckReason(str, Enum):
+    """What the episodes of a title that need somebody have in common."""
+
+    NOBODY_SHARES = "nobody_shares"
+    STOPPED_PARTWAY = "stopped_partway"
+    """Part of it arrived, and nobody shares the rest."""
+    GONE = "gone"
+    DOWNLOAD_ERROR = "download_error"
+    NOT_STARTED = "not_started"
+    NOT_PLACED = "not_placed"
+    """Downloaded, but not in the library."""
+    NOT_SCANNED = "not_scanned"
+    """In the library, but Jellyfin did not hear about it."""
+    MAY_BE_WRONG = "may_be_wrong"
+    OVER_LIMIT = "over_limit"
+    MOVIE_STOPPED = "movie_stopped"
+    OTHER = "other"
+
+
+STUCK_LABELS = {
+    StuckReason.NOBODY_SHARES: "Nobody shares these",
+    StuckReason.STOPPED_PARTWAY: "Stopped partway, the last sharer left",
+    StuckReason.GONE: "The download is gone",
+    StuckReason.DOWNLOAD_ERROR: "The copy stopped downloading",
+    StuckReason.NOT_STARTED: "The download did not start",
+    StuckReason.NOT_PLACED: "Downloaded, but not put in the library",
+    StuckReason.NOT_SCANNED: "In the library, but Jellyfin did not hear about it",
+    StuckReason.MAY_BE_WRONG: "May be another show",
+    StuckReason.OVER_LIMIT: "Over the limit",
+    StuckReason.MOVIE_STOPPED: "The download stopped",
+    StuckReason.OTHER: "Something went wrong",
+}
+
+
 class AttentionItem(BaseModel):
     id: str = ""
     """The same for as long as the matter is open."""
@@ -162,6 +198,10 @@ class AttentionItem(BaseModel):
     """How large the download over the limit is, or the title somebody is done with."""
     country: str | None = None
     """Set for a show that shares its name with another: "UK"."""
+    progress: float | None = None
+    """How much of a stuck download arrived, from 0 to 1."""
+    reason: StuckReason | None = None
+    """For what keeps a title from coming."""
 
 
 class AttentionResponse(BaseModel):
@@ -176,8 +216,53 @@ class AttentionResult(BaseModel):
     text: str
 
 
+class StuckGroup(BaseModel):
+    """Everything of a title that is stuck for the same reason."""
+
+    reason: StuckReason
+    items: list[AttentionItem]
+    """In episode order."""
+
+
+class TitleCounts(BaseModel):
+    """How a title stands, in episodes. Every episode is in one count. A download
+    of more than the known episodes counts as one, and so does a movie."""
+
+    asked: int | None = None
+    """All of the below together: what was asked for and is out. ``None`` for a
+    title that is not on the list, or was not read yet."""
+    ready: int = 0
+    """In the library, however long ago."""
+    downloading: int = 0
+    """Got data in the last hour, or is being put in the library."""
+    slow: int = 0
+    starting: int = 0
+    """Sent, and not started yet."""
+    needs_you: int = 0
+    """Stuck, and the person who looks can do something about it."""
+    with_admin: int = 0
+    """Stuck, and somebody else has to."""
+    not_found: int = 0
+    looking_for: int = 0
+    """Wanted, and not searched for yet."""
+    gone: int = 0
+    """Downloaded once, and not in the library now."""
+
+
+class MissedPart(BaseModel):
+    """What was searched for without finding a good copy."""
+
+    season: int | None = None
+    """``None`` for a movie."""
+    episode: int | None = None
+    reason: MissReason
+    searched_at: datetime
+
+
 class PartState(str, Enum):
     DOWNLOADING = "downloading"
+    SLOW = "slow"
+    """Started, and got no data for an hour."""
     FINISHING = "finishing"
     """Downloaded, on its way into the library."""
     WAITING = "waiting"
@@ -204,10 +289,17 @@ class ComingUpCard(BaseModel):
     level: FollowLevel | None = None
     """``None`` for a title that is not on the list."""
     in_cinemas: bool = False
+    job_id: str | None = None
+    """Of a download that no title is known for."""
     parts: list[ComingUpPart] = []
     """In episode order. Empty while the first copy is looked for."""
+    counts: TitleCounts = TitleCounts()
     looking_for: int = 0
     """How many more are wanted now, with no good copy found yet; 1 for a movie."""
+    not_found: list[MissedPart] = []
+    """Those of them that were searched for in vain, in episode order."""
+    groups: list[StuckGroup] = []
+    """Those that the person who looks is told about, by reason."""
     next_release: UpcomingRelease | None = None
     added_by: AddedBy | None = None
     is_delayed: bool = False
@@ -220,10 +312,13 @@ class ComingUpCard(BaseModel):
 
 class ComingUpResponse(BaseModel):
     """``GET /coming-up``. A title is in the first list that applies, from
-    ``downloading`` on; what needs attention is listed besides."""
+    ``needs_you`` on."""
 
     attention: list[AttentionItem] = []
-    """For a general user only their own downloads."""
+    """For a general user only their own downloads. Those of a title are also in
+    the groups of its card."""
+    needs_you: list[ComingUpCard] = []
+    """Titles that the person who looks can do something about."""
     people_waiting: list[HouseholdPerson] = []
     """Not filled anymore: new people are in ``attention``."""
     downloading: list[ComingUpCard] = []

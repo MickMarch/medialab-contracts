@@ -1,6 +1,7 @@
 import medialab_contracts
 from medialab_contracts import (
     ATTENTION_CHOICES,
+    STUCK_LABELS,
     AttentionAction,
     AttentionItem,
     AttentionKind,
@@ -10,6 +11,7 @@ from medialab_contracts import (
     ComingUpResponse,
     MediaType,
     PartState,
+    StuckReason,
     UpcomingResponse,
     attention_label,
 )
@@ -58,3 +60,12 @@ def test_an_item_survives_the_wire() -> None:
 
 def test_choices_are_actions_that_ask_something_first() -> None:
     assert {AttentionAction.CHOOSE_VERSION, AttentionAction.DELETE} == ATTENTION_CHOICES
+
+
+def test_every_reason_has_a_label() -> None:
+    assert set(STUCK_LABELS) == set(StuckReason)
+
+
+def test_a_card_from_before_the_counts_still_reads() -> None:
+    card = ComingUpCard(media_type=MediaType.SHOW, tmdb_id=1, title="Severance")
+    assert (card.counts.asked, card.counts.ready, card.not_found, card.groups) == (None, 0, [], [])
