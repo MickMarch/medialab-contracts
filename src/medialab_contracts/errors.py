@@ -17,6 +17,19 @@ class CommonErrorCode(str, Enum):
     PERMISSION_DENIED = "PERMISSION_DENIED"
 
 
+class MissReason(str, Enum):
+    """Why a search for a copy took none, the nearest miss first."""
+
+    FEW_SHARERS = "few_sharers"
+    """A copy in an accepted resolution has too few of them."""
+    LOWER_QUALITY = "lower_quality"
+    """There are copies, all in a resolution that is not accepted."""
+    FAILED_BEFORE = "failed_before"
+    """The only copies are ones that did not work before."""
+    NOT_LISTED = "not_listed"
+    """No copy of it is listed."""
+
+
 class ErrorResponse(BaseModel):
     """The single structured-error shape used by every service.
 
@@ -37,3 +50,9 @@ class ErrorResponse(BaseModel):
             }
         }
     }
+
+
+class NoCandidateResponse(ErrorResponse):
+    """A search that took no copy."""
+
+    reason: MissReason

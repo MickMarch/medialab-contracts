@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- For the status of a title (MickMarch/medialab#286): `needs_you` on `ComingUpResponse`; `asked`, `ready`, `not_found`, `stuck` and `groups` on `ComingUpCard`, with `MissedPart`, `StuckGroup`, `StuckReason` and `STUCK_LABELS`; `PartState.SLOW`; `idle_seconds` on `JobProgress`; `progress` on `AttentionItem`; `added_by` on `FollowedTitle`.
+- `MissReason` and `NoCandidateResponse`: why a search for a copy took none (MickMarch/medialab#286).
+
+### Changed
+
+- `looking_for` on `ComingUpCard` leaves out what was searched for in vain; that is in `not_found`.
+
 ## [2.21.0] - 2026-12-31
 
 ### Added

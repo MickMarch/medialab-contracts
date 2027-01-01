@@ -282,6 +282,7 @@ class FollowedTitle(BaseModel):
     """A movie out in cinemas and not yet at home."""
     country: str | None = None
     """Set for a show that shares its name with another: "UK"."""
+    added_by: AddedBy | None = None
 
 
 class UpcomingRelease(FollowedTitle):

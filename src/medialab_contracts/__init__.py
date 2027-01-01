@@ -9,6 +9,7 @@ from medialab_contracts.bot_people import (
 )
 from medialab_contracts.coming_up import (
     ATTENTION_CHOICES,
+    STUCK_LABELS,
     AttentionAction,
     AttentionCause,
     AttentionItem,
@@ -19,8 +20,11 @@ from medialab_contracts.coming_up import (
     ComingUpPart,
     ComingUpResponse,
     LimitReason,
+    MissedPart,
     OverLimitDecision,
     PartState,
+    StuckGroup,
+    StuckReason,
     attention_label,
 )
 from medialab_contracts.constants import (
@@ -58,7 +62,12 @@ from medialab_contracts.downloads import (
     ExistingCopy,
     ReleaseQuality,
 )
-from medialab_contracts.errors import CommonErrorCode, ErrorResponse
+from medialab_contracts.errors import (
+    CommonErrorCode,
+    ErrorResponse,
+    MissReason,
+    NoCandidateResponse,
+)
 from medialab_contracts.household import (
     ACCOUNT_ID_PATTERN,
     ACCOUNT_NAME_MAX_LENGTH,
@@ -236,6 +245,12 @@ from medialab_contracts.watchlist import (
 )
 
 __all__ = [
+    "STUCK_LABELS",
+    "MissReason",
+    "MissedPart",
+    "NoCandidateResponse",
+    "StuckGroup",
+    "StuckReason",
     "PERSON_HEADER",
     "ACCOUNT_ID_PATTERN",
     "ACCOUNT_NAME_MAX_LENGTH",

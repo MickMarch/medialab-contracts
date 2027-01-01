@@ -13,3 +13,5 @@ class JobProgress(BaseModel):
     eta_seconds: int | None = None
     """``None`` when qBittorrent cannot estimate one."""
     state: str
+    idle_seconds: int | None = None
+    """Seconds since the last data, or since it was added while there was none."""
