@@ -143,6 +143,7 @@ from medialab_contracts.notifications import (
     Notification,
     NotificationCountResponse,
     NotificationKind,
+    NotificationPart,
     NotificationsResponse,
     NotificationsSeenRequest,
 )
@@ -334,6 +335,7 @@ __all__ = [
     "Notification",
     "NotificationCountResponse",
     "NotificationKind",
+    "NotificationPart",
     "NotificationsResponse",
     "NotificationsSeenRequest",
     "LibrarySelection",
