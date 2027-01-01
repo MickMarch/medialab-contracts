@@ -245,6 +245,8 @@ class TitleCounts(BaseModel):
     not_found: int = 0
     looking_for: int = 0
     """Wanted, and not searched for yet."""
+    gone: int = 0
+    """Downloaded once, and not in the library now."""
 
 
 class MissedPart(BaseModel):
