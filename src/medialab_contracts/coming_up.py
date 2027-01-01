@@ -285,6 +285,8 @@ class ComingUpCard(BaseModel):
     level: FollowLevel | None = None
     """``None`` for a title that is not on the list."""
     in_cinemas: bool = False
+    job_id: str | None = None
+    """Of a download that no title is known for."""
     parts: list[ComingUpPart] = []
     """In episode order. Empty while the first copy is looked for."""
     counts: TitleCounts = TitleCounts()
