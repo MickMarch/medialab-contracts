@@ -255,6 +255,7 @@ class GroupAnswerRequest(BaseModel):
 class GroupRun(BaseModel):
     """How far one answer for several items is."""
 
+    title: str = ""
     action: AttentionAction
     total: int
     done: int = 0
@@ -417,6 +418,8 @@ class ComingUpResponse(BaseModel):
     waiting: list[ComingUpCard] = []
     ready: list[ComingUpCard] = []
     """What arrived in the last days, newest first."""
+    other_runs: list[GroupRun] = []
+    """Answers for titles that have no card here, such as one given up completely."""
     out_now: list[FollowedTitle] = []
     """Movies that are out at home and that no copy is looked for."""
     not_out: UpcomingResponse
