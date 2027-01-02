@@ -4,7 +4,7 @@ title, and what needs somebody. See "Part 2" in ``docs/specs/household.md``."""
 from datetime import datetime
 from enum import Enum
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from medialab_contracts.errors import MissReason
 from medialab_contracts.household import AddedBy, HouseholdPerson
@@ -67,6 +67,16 @@ class AttentionAction(str, Enum):
 ATTENTION_CHOICES = frozenset({AttentionAction.CHOOSE_VERSION, AttentionAction.DELETE})
 """These first show something to choose from or to confirm, with the addresses that
 are there for it, and the item goes once that is done."""
+
+GROUP_ACTIONS = (
+    AttentionAction.TRY_ANOTHER,
+    AttentionAction.TRY_AGAIN,
+    AttentionAction.KEEP_WAITING,
+    AttentionAction.ASK_ADMIN,
+    AttentionAction.GIVE_UP,
+)
+"""What can be done about everything in a group at once, in the order of its buttons."""
+GROUP_ITEMS_MAX = 500
 
 _ATTENTION_LABELS = {
     AttentionAction.TRY_ANOTHER: "Try another copy",
@@ -222,6 +232,27 @@ class StuckGroup(BaseModel):
     reason: StuckReason
     items: list[AttentionItem]
     """In episode order."""
+    actions: list[AttentionAction] = []
+    """Those of ``GROUP_ACTIONS`` that more than one of the items offers."""
+
+
+class GroupAnswerRequest(BaseModel):
+    """``POST /titles/{type}/{id}/attention/{action}``: one answer for several items."""
+
+    item_ids: list[str] = Field(min_length=1, max_length=GROUP_ITEMS_MAX)
+    """Those that the person saw. What was settled meanwhile is left out."""
+
+
+class GroupRun(BaseModel):
+    """How far one answer for several items is."""
+
+    action: AttentionAction
+    total: int
+    done: int = 0
+    """Looked at, whatever came of it."""
+    is_running: bool = True
+    text: str = ""
+    """What came of it, once it is over."""
 
 
 class TitleCounts(BaseModel):
@@ -300,6 +331,8 @@ class ComingUpCard(BaseModel):
     """Those of them that were searched for in vain, in episode order."""
     groups: list[StuckGroup] = []
     """Those that the person who looks is told about, by reason."""
+    run: GroupRun | None = None
+    """An answer for several of them that is being carried out, or just was."""
     next_release: UpcomingRelease | None = None
     added_by: AddedBy | None = None
     is_delayed: bool = False

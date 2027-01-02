@@ -9,6 +9,8 @@ from medialab_contracts.bot_people import (
 )
 from medialab_contracts.coming_up import (
     ATTENTION_CHOICES,
+    GROUP_ACTIONS,
+    GROUP_ITEMS_MAX,
     STUCK_LABELS,
     AttentionAction,
     AttentionCause,
@@ -19,6 +21,8 @@ from medialab_contracts.coming_up import (
     ComingUpCard,
     ComingUpPart,
     ComingUpResponse,
+    GroupAnswerRequest,
+    GroupRun,
     LimitReason,
     MissedPart,
     OverLimitDecision,
@@ -253,6 +257,10 @@ __all__ = [
     "MissedPart",
     "NoCandidateResponse",
     "StuckGroup",
+    "GROUP_ACTIONS",
+    "GROUP_ITEMS_MAX",
+    "GroupAnswerRequest",
+    "GroupRun",
     "StuckReason",
     "TitleCounts",
     "PERSON_HEADER",

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- One answer for everything that is stuck for the same reason (MickMarch/medialab#286): `StuckGroup.actions`, `GroupAnswerRequest`, `GroupRun` on `ComingUpCard.run`, `GROUP_ACTIONS` and `GROUP_ITEMS_MAX`.
+
 ## [2.24.0] - 2027-01-01
 
 ### Added
