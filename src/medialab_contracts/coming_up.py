@@ -1,6 +1,8 @@
 """The Coming Up page: when everything that was added can be watched, one card per
 title, and what needs somebody. See "Part 2" in ``docs/specs/household.md``."""
 
+from collections import Counter
+from collections.abc import Iterable
 from datetime import datetime
 from enum import Enum
 
@@ -234,6 +236,12 @@ class StuckGroup(BaseModel):
     """In episode order."""
     actions: list[AttentionAction] = []
     """Those of ``GROUP_ACTIONS`` that more than one of the items offers."""
+
+
+def shared_actions(items: Iterable[AttentionItem]) -> list[AttentionAction]:
+    """Those of ``GROUP_ACTIONS`` that more than one of these offers."""
+    offered = Counter(action for item in items for action in item.actions)
+    return [action for action in GROUP_ACTIONS if offered[action] > 1]
 
 
 class GroupAnswerRequest(BaseModel):

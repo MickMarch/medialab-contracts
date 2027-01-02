@@ -31,6 +31,7 @@ from medialab_contracts.coming_up import (
     StuckReason,
     TitleCounts,
     attention_label,
+    shared_actions,
 )
 from medialab_contracts.constants import (
     API_KEY_HEADER,
@@ -261,6 +262,7 @@ __all__ = [
     "GROUP_ITEMS_MAX",
     "GroupAnswerRequest",
     "GroupRun",
+    "shared_actions",
     "StuckReason",
     "TitleCounts",
     "PERSON_HEADER",
