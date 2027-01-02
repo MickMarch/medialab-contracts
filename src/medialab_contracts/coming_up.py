@@ -6,12 +6,13 @@ from collections.abc import Iterable
 from datetime import datetime
 from enum import Enum
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from medialab_contracts.errors import MissReason
 from medialab_contracts.household import AddedBy, HouseholdPerson
 from medialab_contracts.media import MediaType
 from medialab_contracts.progress import JobProgress
+from medialab_contracts.shows import EpisodeKey
 from medialab_contracts.watchlist import (
     FollowedTitle,
     FollowLevel,
@@ -263,6 +264,54 @@ class GroupRun(BaseModel):
     """What came of it, once it is over."""
 
 
+class SearchOption(str, Enum):
+    """What an admin accepts for this one time."""
+
+    LOWER_QUALITY = "lower_quality"
+    """Below 720p, or a name without a resolution."""
+    FEWER_SHARERS = "fewer_sharers"
+    """At least one."""
+
+
+class OptionsSearchRequest(BaseModel):
+    """``POST /titles/{type}/{id}/search``: look for other copies of these."""
+
+    item_ids: list[str] = Field(default=[], max_length=GROUP_ITEMS_MAX)
+    """Stuck downloads."""
+    episodes: list[EpisodeKey] = Field(default=[], max_length=GROUP_ITEMS_MAX)
+    """Those that no copy was found for."""
+    options: list[SearchOption] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def _needs_something(self) -> "OptionsSearchRequest":
+        if not (self.item_ids or self.episodes):
+            raise ValueError("Say what to look for.")
+        return self
+
+
+class FoundCopy(BaseModel):
+    season: int | None = None
+    episode: int | None = None
+    release_name: str
+    resolution: str | None = None
+    """``None`` when the name says none, which mostly is below 720p."""
+    size_bytes: int = 0
+    seeders: int = 0
+    arrived: float = 0
+    """How much of the stuck download is there, from 0 to 1; it is deleted."""
+
+
+class OptionsSearch(BaseModel):
+    """A search with other options and what it found. Nothing starts before that is
+    accepted."""
+
+    options: list[SearchOption]
+    total: int
+    done: int = 0
+    is_running: bool = True
+    found: list[FoundCopy] = []
+
+
 class TitleCounts(BaseModel):
     """How a title stands, in episodes. Every episode is in one count. A download
     of more than the known episodes counts as one, and so does a movie."""
@@ -341,6 +390,8 @@ class ComingUpCard(BaseModel):
     """Those that the person who looks is told about, by reason."""
     run: GroupRun | None = None
     """An answer for several of them that is being carried out, or just was."""
+    search: OptionsSearch | None = None
+    """For an admin."""
     next_release: UpcomingRelease | None = None
     added_by: AddedBy | None = None
     is_delayed: bool = False
