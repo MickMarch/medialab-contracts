@@ -221,6 +221,10 @@ class AttentionResponse(BaseModel):
     """``GET /attention``: what this person can do something about, or waits for."""
 
     items: list[AttentionItem]
+    can_search: bool = False
+    """Whether this person may look for other copies with other options."""
+    search: "OptionsSearch | None" = None
+    """The one that is going on, or that found something."""
 
 
 class AttentionResult(BaseModel):
@@ -306,7 +310,14 @@ class OptionsSearch(BaseModel):
     """A search with other options and what it found. Nothing starts before that is
     accepted."""
 
+    media_type: MediaType
+    tmdb_id: int
+    title: str = ""
     options: list[SearchOption]
+    text: str = ""
+    """How far it is, short enough for a closed card."""
+    details: str = ""
+    """What was found, once it is over."""
     total: int
     done: int = 0
     is_running: bool = True
@@ -423,3 +434,6 @@ class ComingUpResponse(BaseModel):
     out_now: list[FollowedTitle] = []
     """Movies that are out at home and that no copy is looked for."""
     not_out: UpcomingResponse
+
+
+AttentionResponse.model_rebuild()
