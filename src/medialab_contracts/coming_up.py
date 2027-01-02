@@ -1,15 +1,18 @@
 """The Coming Up page: when everything that was added can be watched, one card per
 title, and what needs somebody. See "Part 2" in ``docs/specs/household.md``."""
 
+from collections import Counter
+from collections.abc import Iterable
 from datetime import datetime
 from enum import Enum
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, model_validator
 
 from medialab_contracts.errors import MissReason
 from medialab_contracts.household import AddedBy, HouseholdPerson
 from medialab_contracts.media import MediaType
 from medialab_contracts.progress import JobProgress
+from medialab_contracts.shows import EpisodeKey
 from medialab_contracts.watchlist import (
     FollowedTitle,
     FollowLevel,
@@ -67,6 +70,16 @@ class AttentionAction(str, Enum):
 ATTENTION_CHOICES = frozenset({AttentionAction.CHOOSE_VERSION, AttentionAction.DELETE})
 """These first show something to choose from or to confirm, with the addresses that
 are there for it, and the item goes once that is done."""
+
+GROUP_ACTIONS = (
+    AttentionAction.TRY_ANOTHER,
+    AttentionAction.TRY_AGAIN,
+    AttentionAction.KEEP_WAITING,
+    AttentionAction.ASK_ADMIN,
+    AttentionAction.GIVE_UP,
+)
+"""What can be done about everything in a group at once, in the order of its buttons."""
+GROUP_ITEMS_MAX = 500
 
 _ATTENTION_LABELS = {
     AttentionAction.TRY_ANOTHER: "Try another copy",
@@ -208,6 +221,10 @@ class AttentionResponse(BaseModel):
     """``GET /attention``: what this person can do something about, or waits for."""
 
     items: list[AttentionItem]
+    can_search: bool = False
+    """Whether this person may look for other copies with other options."""
+    search: "OptionsSearch | None" = None
+    """The one that is going on, or that found something."""
 
 
 class AttentionResult(BaseModel):
@@ -222,6 +239,99 @@ class StuckGroup(BaseModel):
     reason: StuckReason
     items: list[AttentionItem]
     """In episode order."""
+    actions: list[AttentionAction] = []
+    """Those of ``GROUP_ACTIONS`` that more than one of the items offers."""
+
+
+def shared_actions(items: Iterable[AttentionItem]) -> list[AttentionAction]:
+    """Those of ``GROUP_ACTIONS`` that more than one of these offers."""
+    offered = Counter(action for item in items for action in item.actions)
+    return [action for action in GROUP_ACTIONS if offered[action] > 1]
+
+
+class GroupAnswerRequest(BaseModel):
+    """``POST /titles/{type}/{id}/attention/{action}``: one answer for several items."""
+
+    item_ids: list[str] = Field(min_length=1, max_length=GROUP_ITEMS_MAX)
+    """Those that the person saw. What was settled meanwhile is left out."""
+
+
+class GroupRun(BaseModel):
+    """How far one answer for several items is."""
+
+    title: str = ""
+    action: AttentionAction
+    total: int
+    done: int = 0
+    """Looked at, whatever came of it."""
+    is_running: bool = True
+    text: str = ""
+    """What came of it, once it is over."""
+
+
+class SearchOption(str, Enum):
+    """What an admin accepts for this one time."""
+
+    LOWER_QUALITY = "lower_quality"
+    """Below 720p, or a name without a resolution."""
+    FEWER_SHARERS = "fewer_sharers"
+    """At least one."""
+
+
+class OptionsSearchRequest(BaseModel):
+    """``POST /titles/{type}/{id}/search``: look for other copies of these."""
+
+    item_ids: list[str] = Field(default=[], max_length=GROUP_ITEMS_MAX)
+    """Stuck downloads."""
+    episodes: list[EpisodeKey] = Field(default=[], max_length=GROUP_ITEMS_MAX)
+    """Those that no copy was found for."""
+    options: list[SearchOption] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def _needs_something(self) -> "OptionsSearchRequest":
+        if not (self.item_ids or self.episodes):
+            raise ValueError("Say what to look for.")
+        return self
+
+
+class AcceptFoundRequest(BaseModel):
+    """``POST /titles/{type}/{id}/search/accept``."""
+
+    search_id: str
+    """What was seen: a newer search may have found something else."""
+
+
+class FoundCopy(BaseModel):
+    item_id: str | None = None
+    """The stuck download that it takes the place of."""
+    season: int | None = None
+    episode: int | None = None
+    release_name: str
+    resolution: str | None = None
+    """``None`` when the name says none, which mostly is below 720p."""
+    size_bytes: int = 0
+    seeders: int = 0
+    arrived: float = 0
+    """How much of the stuck download is there, from 0 to 1; it is deleted."""
+
+
+class OptionsSearch(BaseModel):
+    """A search with other options and what it found. Nothing starts before that is
+    accepted."""
+
+    id: str
+    media_type: MediaType
+    tmdb_id: int
+    title: str = ""
+    options: list[SearchOption]
+    text: str = ""
+    """How far it is, short enough for a closed card."""
+    details: str = ""
+    """What was found, once it is over."""
+    total: int
+    done: int = 0
+    is_running: bool = True
+    found: list[FoundCopy] = []
 
 
 class TitleCounts(BaseModel):
@@ -300,6 +410,10 @@ class ComingUpCard(BaseModel):
     """Those of them that were searched for in vain, in episode order."""
     groups: list[StuckGroup] = []
     """Those that the person who looks is told about, by reason."""
+    run: GroupRun | None = None
+    """An answer for several of them that is being carried out, or just was."""
+    search: OptionsSearch | None = None
+    """For an admin."""
     next_release: UpcomingRelease | None = None
     added_by: AddedBy | None = None
     is_delayed: bool = False
@@ -325,6 +439,11 @@ class ComingUpResponse(BaseModel):
     waiting: list[ComingUpCard] = []
     ready: list[ComingUpCard] = []
     """What arrived in the last days, newest first."""
+    other_runs: list[GroupRun] = []
+    """Answers for titles that have no card here, such as one given up completely."""
     out_now: list[FollowedTitle] = []
     """Movies that are out at home and that no copy is looked for."""
     not_out: UpcomingResponse
+
+
+AttentionResponse.model_rebuild()
