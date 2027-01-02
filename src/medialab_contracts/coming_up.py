@@ -294,7 +294,16 @@ class OptionsSearchRequest(BaseModel):
         return self
 
 
+class AcceptFoundRequest(BaseModel):
+    """``POST /titles/{type}/{id}/search/accept``."""
+
+    search_id: str
+    """What was seen: a newer search may have found something else."""
+
+
 class FoundCopy(BaseModel):
+    item_id: str | None = None
+    """The stuck download that it takes the place of."""
     season: int | None = None
     episode: int | None = None
     release_name: str
@@ -310,6 +319,7 @@ class OptionsSearch(BaseModel):
     """A search with other options and what it found. Nothing starts before that is
     accepted."""
 
+    id: str
     media_type: MediaType
     tmdb_id: int
     title: str = ""
